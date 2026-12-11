@@ -58,6 +58,8 @@ Copy-Item .env.example .env
 
 Mở file `.env` và thay các giá trị mẫu bằng thông tin của máy tính đang cài đặt.
 
+Tìm file .env.example, sao chép file này và đổi tên file thành: .env
+
 Các biến cần cấu hình:
 
 - DB_HOST: địa chỉ máy chủ PostgreSQL.
@@ -77,7 +79,43 @@ Các biến cần cấu hình:
 Lưu ý:
 - Không sử dụng mật khẩu Gmail thông thường. Hãy tạo mật khẩu ứng dụng Gmail nếu sử dụng SMTP Gmail.
 - SECRET_KEY cần được thay bằng một chuỗi ngẫu nhiên riêng.
-- Không chia sẻ file `.env` hoặc tải file này lên GitHub.
+
+**Hướng dẫn điền từng thông tin**
+DB_HOST:	localhost
+DB_PORT:	5432 
+DB_NAME: dien_dan_hoc_duong
+DB_USER: postgres
+DB_PASSWORD:	Mật khẩu PostgreSQL của bạn
+MAIL_SERVER: smtp.gmail.com
+MAIL_PORT: 465
+MAIL_USE_TLS: False
+MAIL_USE_SSL: True
+MAIL_USERNAME:	Gmail của người nhận
+MAIL_PASSWORD:	Mật khẩu ứng dụng Gmail
+MAIL_DEFAULT_SENDER:	Gmail của người nhận
+SECRET_KEY:	Tự tạo một chuỗi bí mật riêng
+
+**Cách tạo mật khẩu ứng dụng Gmail**
+Người nhận cần:
+- Đăng nhập Gmail.
+
+- Bật xác minh 2 bước cho tài khoản Google.
+
+- Truy cập Google App Passwords.
+
+- Tạo mật khẩu ứng dụng.
+
+- Sao chép mật khẩu được cấp và điền vào MAIL_PASSWORD.
+
+Lưu ý: Đây là mật khẩu ứng dụng, không phải mật khẩu đăng nhập Gmail thông thường.
+
+**Tạo SECRET_KEY riêng**
+Người nhận mở PowerShell và chạy:python -c "import secrets; print(secrets.token_hex(32))"
+Sao chép chuỗi kết quả và điền vào: SECRET_KEY=chuoi_vua_tao
+
+**Kiểm tra sau khi chỉnh sửa**
+python -c "from app.ket_noi_db import ket_noi; conn = ket_noi(); print('KET NOI DATABASE THANH CONG' if conn else 'KET NOI DATABASE THAT BAI'); conn and conn.close()"
+Nếu hiện KET NOI DATABASE THANH CONG là thông tin PostgreSQL đã chính xác.
 
 ## 7. Tạo cơ sở dữ liệu PostgreSQL
 
