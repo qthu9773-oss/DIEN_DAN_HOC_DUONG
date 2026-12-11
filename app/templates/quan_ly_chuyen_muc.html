@@ -1,0 +1,783 @@
+
+{% extends "base.html" %}
+
+{% block title %}Quản lý chuyên mục | EduForum{% endblock %}
+
+{% block content %}
+
+<style>
+    .category-page {
+        max-width: 1180px;
+        margin: 45px auto 75px;
+        padding: 0 22px;
+        color: #34415f;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    /* TIÊU ĐỀ */
+    .category-header {
+        text-align: center;
+        padding: 34px 25px;
+        margin-bottom: 32px;
+        border-radius: 25px;
+        background: linear-gradient(120deg, #dceeff, #eae5ff 55%, #fce8f2);
+        border: 1px solid #dce3f5;
+        box-shadow: 0 10px 28px rgba(103, 125, 190, .12);
+    }
+
+    .category-header h1 {
+        color: #354b82;
+        font-size: 32px;
+        font-weight: 850;
+        margin: 0 0 10px;
+        letter-spacing: -.5px;
+    }
+
+    .category-header p {
+        color: #65718e;
+        font-size: 14px;
+        margin: 0;
+        line-height: 1.7;
+    }
+
+    .category-header::after {
+        content: "";
+        display: block;
+        width: 75px;
+        height: 4px;
+        border-radius: 10px;
+        margin: 18px auto 0;
+        background: linear-gradient(90deg, #7899ee, #b49be9, #edaccb);
+    }
+
+    /* KHUNG THÊM CHUYÊN MỤC */
+    .add-category-card {
+        position: relative;
+        overflow: hidden;
+        padding: 30px;
+        margin-bottom: 30px;
+        border-radius: 24px;
+        background: linear-gradient(135deg, #e9f2ff, #f0edff 55%, #fcecf5);
+        border: 1px solid #dce5f7;
+        box-shadow: 0 9px 27px rgba(89, 112, 174, .10);
+    }
+
+    .add-category-card::before,
+    .add-category-card::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .add-category-card::before {
+        width: 230px;
+        height: 230px;
+        background: rgba(255, 255, 255, .35);
+        top: -130px;
+        right: -55px;
+    }
+
+    .add-category-card::after {
+        width: 150px;
+        height: 150px;
+        background: rgba(255, 255, 255, .22);
+        bottom: -100px;
+        left: 35%;
+    }
+
+    .add-category-heading {
+        position: relative;
+        z-index: 1;
+        margin-bottom: 23px;
+    }
+
+    .add-category-heading h2 {
+        color: #394c82;
+        font-size: 22px;
+        font-weight: 800;
+        margin: 0 0 7px;
+    }
+
+    .add-category-heading p {
+        color: #6b7590;
+        font-size: 13px;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    .add-category-form {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        gap: 19px;
+        padding: 25px;
+        border-radius: 19px;
+        background: #ffffff;
+        border: 1px solid rgba(255,255,255,.9);
+        box-shadow: 0 6px 20px rgba(77, 94, 143, .07);
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 9px;
+        color: #44516f;
+        font-size: 14px;
+        font-weight: 750;
+    }
+
+    .required {
+        color: #e76c8d;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        display: block;
+        width: 100%;
+        padding: 13px 15px;
+        border: 1.5px solid #e0e6f0;
+        border-radius: 12px;
+        outline: none;
+        background: #fbfcff;
+        color: #34415f;
+        font-family: inherit;
+        font-size: 14px;
+        transition: .2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+        border-color: #9b9ce8;
+        background: #fff;
+        box-shadow: 0 0 0 4px rgba(139, 139, 224, .12);
+    }
+
+    .form-group textarea {
+        min-height: 105px;
+        resize: vertical;
+        line-height: 1.6;
+    }
+
+    .form-hint {
+        margin-top: 7px;
+        color: #929bb0;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .add-category-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        padding-top: 4px;
+    }
+
+    .add-category-note {
+        margin: 0;
+        color: #77829b;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .add-category-note strong {
+        color: #a17b36;
+    }
+
+    /* BUTTON */
+    .btn {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        border: none;
+        border-radius: 10px;
+        padding: 10px 15px;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 750;
+        text-decoration: none;
+        text-align: center;
+        cursor: pointer;
+        transition: .2s ease;
+        white-space: nowrap;
+    }
+
+    .btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(.97);
+    }
+
+    .btn-add {
+        padding: 13px 23px;
+        color: white;
+        background: linear-gradient(135deg, #668be0, #8b78d8);
+        box-shadow: 0 6px 15px rgba(105, 126, 208, .22);
+    }
+
+    .btn-edit {
+        color: #88621e;
+        background: #fff1d3;
+        border: 1px solid #f5dfb4;
+    }
+
+    .btn-approve {
+        color: #287c5b;
+        background: #e0f5e9;
+        border: 1px solid #c9ead8;
+    }
+
+    .btn-reject {
+        color: #b64c61;
+        background: #ffebef;
+        border: 1px solid #f5d5dd;
+    }
+
+    .btn-cancel {
+        color: #66728a;
+        background: #edf0f6;
+        border: 1px solid #e1e5ed;
+    }
+
+    /* DANH SÁCH */
+.category-card {
+    padding: 18px 27px 27px;
+    margin-bottom: 25px;
+    border: 1px solid #e5eaf3;
+    border-radius: 23px;
+    background: #fff;
+    box-shadow: 0 8px 26px rgba(39, 56, 99, .065);
+}
+
+.table-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    padding: 0 2px;
+}
+
+.table-title h2 {
+    margin: 0;
+    color: #3b4d78;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.total-count {
+    display: inline-block;
+    padding: 5px 11px;
+    color: #5874bd;
+    background: #edf3ff;
+    border: 1px solid #dce7fc;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+    .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        border: 1px solid #e9edf4;
+        border-radius: 15px;
+    }
+
+    .category-table {
+        width: 100%;
+        min-width: 900px;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    .category-table th {
+        padding: 15px 13px;
+        color: #566585;
+        background: #f2f5fc;
+        border-bottom: 1px solid #e5eaf4;
+        font-size: 12px;
+        font-weight: 800;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    .category-table td {
+        padding: 16px 13px;
+        color: #69758e;
+        border-bottom: 1px solid #edf0f5;
+        font-size: 13px;
+        line-height: 1.6;
+        vertical-align: middle;
+    }
+
+    .category-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .category-table tbody tr {
+        transition: background .2s ease;
+    }
+
+    .category-table tbody tr:hover td {
+        background: #f8faff;
+    }
+
+    .category-id {
+        color: #8995ae;
+        font-weight: 750;
+    }
+
+    .category-name {
+        display: inline-block;
+        color: #455b91;
+        font-size: 14px;
+        font-weight: 800;
+    }
+
+    .category-description {
+        display: block;
+        max-width: 220px;
+        overflow-wrap: anywhere;
+        color: #77829a;
+    }
+
+    /* TRẠNG THÁI */
+    .status {
+        display: inline-block;
+        padding: 7px 12px;
+        border-radius: 30px;
+        font-size: 11px;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    .status-pending {
+        color: #a47727;
+        background: #fff4d9;
+        border: 1px solid #f6e6b8;
+    }
+
+    .status-active {
+        color: #318060;
+        background: #e3f6eb;
+        border: 1px solid #ccebd9;
+    }
+
+    .status-rejected {
+        color: #b44e62;
+        background: #ffebef;
+        border: 1px solid #f6d6de;
+    }
+
+    /* THAO TÁC */
+    .action-buttons {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 7px;
+        min-width: 180px;
+    }
+
+    .action-buttons form {
+        margin: 0;
+    }
+
+    /* FORM CHỈNH SỬA */
+    .edit-form {
+        display: none;
+        width: 290px;
+        max-width: 100%;
+        padding: 19px;
+        margin-top: 14px;
+        border: 1px solid #dfe6f5;
+        border-radius: 15px;
+        background: linear-gradient(145deg, #f5f7ff, #fbf9ff);
+        box-shadow: 0 5px 16px rgba(80, 98, 150, .08);
+    }
+
+    .edit-form.show {
+        display: block;
+        animation: editAppear .25s ease;
+    }
+
+    @keyframes editAppear {
+        from {
+            opacity: 0;
+            transform: translateY(-7px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .edit-form-title {
+        margin: 0 0 16px;
+        color: #485b91;
+        font-size: 15px;
+        font-weight: 800;
+    }
+
+    .edit-form .form-group {
+        margin-bottom: 13px;
+    }
+
+    .edit-form .form-group input,
+    .edit-form .form-group textarea {
+        padding: 11px 12px;
+        font-size: 13px;
+        background: #fff;
+    }
+
+    .edit-form .form-group textarea {
+        min-height: 85px;
+    }
+
+    .edit-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 15px;
+    }
+
+    /* TRỐNG DỮ LIỆU */
+    .empty-state {
+        padding: 55px 20px;
+        text-align: center;
+        border: 1px dashed #dce3ef;
+        border-radius: 17px;
+        background: #fafbff;
+    }
+
+    .empty-state h3 {
+        margin: 0 0 8px;
+        color: #53658e;
+        font-size: 17px;
+    }
+
+    .empty-state p {
+        margin: 0;
+        color: #8993a8;
+        font-size: 13px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 650px) {
+        .category-page {
+            margin-top: 25px;
+            padding: 0 13px;
+        }
+
+        .category-header {
+            padding: 27px 16px;
+            border-radius: 20px;
+        }
+
+        .category-header h1 {
+            font-size: 25px;
+        }
+
+        .add-category-card {
+            padding: 20px 14px;
+            border-radius: 19px;
+        }
+
+        .add-category-heading h2 {
+            font-size: 19px;
+        }
+
+        .add-category-form {
+            padding: 18px 14px;
+        }
+
+        .add-category-footer {
+            align-items: stretch;
+            flex-direction: column;
+        }
+
+        .btn-add {
+            width: 100%;
+        }
+
+        .category-card {
+            padding: 18px 13px;
+            border-radius: 19px;
+        }
+
+        .table-title h2 {
+            font-size: 18px;
+        }
+
+        .edit-form {
+            width: 260px;
+        }
+    }
+</style>
+
+<div class="category-page">
+
+    <!-- TIÊU ĐỀ -->
+    <header class="category-header">
+        <h1>Quản lý chuyên mục</h1>
+        <p>Quản lý, chỉnh sửa và xét duyệt các chuyên mục trên diễn đàn EduForum.</p>
+    </header>
+
+    <!-- THÊM CHUYÊN MỤC -->
+    <section class="add-category-card">
+
+        <div class="add-category-heading">
+            <h2>Thêm chuyên mục mới</h2>
+            <p>Tạo chủ đề mới để mở rộng không gian chia sẻ và học tập của cộng đồng.</p>
+        </div>
+
+        <form
+            action="{{ url_for('main.them_chuyen_muc') }}"
+            method="POST"
+            class="add-category-form"
+        >
+
+            <div class="form-group">
+                <label for="ten_chuyen_muc">
+                    Tên chuyên mục <span class="required">*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="ten_chuyen_muc"
+                    name="ten_chuyen_muc"
+                    maxlength="150"
+                    placeholder="Ví dụ: Toán học, Tin học, Ngoại ngữ..."
+                    required
+                >
+
+                <div class="form-hint">
+                    Hãy đặt tên ngắn gọn, dễ hiểu và thể hiện đúng nội dung chuyên mục.
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="mo_ta">Mô tả chuyên mục</label>
+
+                <textarea
+                    id="mo_ta"
+                    name="mo_ta"
+                    placeholder="Nhập mô tả về chủ đề, nội dung và mục đích của chuyên mục..."
+                ></textarea>
+            </div>
+
+            <div class="add-category-footer">
+                <p class="add-category-note">
+                    Chuyên mục mới sẽ được tạo ở trạng thái
+                    <strong>Chờ duyệt</strong>.
+                </p>
+
+                <button type="submit" class="btn btn-add">
+                    Thêm chuyên mục
+                </button>
+            </div>
+
+        </form>
+    </section>
+
+    <!-- DANH SÁCH CHUYÊN MỤC -->
+    <section class="category-card">
+
+        <div class="table-title">
+            <h2>Danh sách chuyên mục</h2>
+
+            <span class="total-count">
+                Tổng: {{ danh_sach|length }} chuyên mục
+            </span>
+        </div>
+
+        {% if danh_sach %}
+
+        <div class="table-wrapper">
+            <table class="category-table">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Tên chuyên mục</th>
+                        <th>Mô tả</th>
+                        <th>Người tạo</th>
+                        <th>Ngày tạo</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for cm in danh_sach %}
+                    <tr>
+
+                        <td>
+                            <span class="category-id">{{ cm[0] }}</span>
+                        </td>
+
+                        <td>
+                            <span class="category-name">{{ cm[1] }}</span>
+                        </td>
+
+                        <td>
+                            <span class="category-description">
+                                {{ cm[2] or "Chưa có mô tả" }}
+                            </span>
+                        </td>
+
+                        <td>{{ cm[3] }}</td>
+
+                        <td>
+                            {% if cm[5] %}
+                                {{ cm[5].strftime("%d/%m/%Y") }}
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if cm[4] == "cho_duyet" %}
+                                <span class="status status-pending">Chờ duyệt</span>
+                            {% elif cm[4] == "hoat_dong" %}
+                                <span class="status status-active">Hoạt động</span>
+                            {% elif cm[4] == "tu_choi" %}
+                                <span class="status status-rejected">Từ chối</span>
+                            {% else %}
+                                <span class="status">{{ cm[4] }}</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <div class="action-buttons">
+
+                                <button
+                                    type="button"
+                                    class="btn btn-edit"
+                                    onclick="toggleEdit(this.dataset.id)"
+                                    data-id="{{ cm[0] }}"
+                                >
+                                    Sửa
+                                </button>
+
+                                {% if cm[4] == "cho_duyet" %}
+
+                                <form
+                                    action="{{ url_for('main.duyet_chuyen_muc', chuyen_muc_id=cm[0]) }}"
+                                    method="POST"
+                                    onsubmit="return confirm('Bạn có chắc chắn muốn duyệt chuyên mục này?');"
+                                >
+                                    <button type="submit" class="btn btn-approve">
+                                        Duyệt
+                                    </button>
+                                </form>
+
+                                <form
+                                    action="{{ url_for('main.tu_choi_chuyen_muc', chuyen_muc_id=cm[0]) }}"
+                                    method="POST"
+                                    onsubmit="return confirm('Bạn có chắc chắn muốn từ chối chuyên mục này?');"
+                                >
+                                    <button type="submit" class="btn btn-reject">
+                                        Từ chối
+                                    </button>
+                                </form>
+
+                                {% endif %}
+
+                            </div>
+
+                            <div
+                                class="edit-form"
+                                id="edit-form-{{ cm[0] }}"
+                            >
+                                <form
+                                    action="{{ url_for('main.sua_chuyen_muc') }}"
+                                    method="POST"
+                                >
+
+                                    <input
+                                        type="hidden"
+                                        name="chuyen_muc_id"
+                                        value="{{ cm[0] }}"
+                                    >
+
+                                    <h3 class="edit-form-title">
+                                        Chỉnh sửa chuyên mục
+                                    </h3>
+
+                                    <div class="form-group">
+                                        <label>Tên chuyên mục</label>
+                                        <input
+                                            type="text"
+                                            name="ten_chuyen_muc"
+                                            value="{{ cm[1] }}"
+                                            maxlength="150"
+                                            required
+                                        >
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Mô tả</label>
+                                        <textarea name="mo_ta">{{ cm[2] or "" }}</textarea>
+                                    </div>
+
+                                    <div class="edit-actions">
+                                        <button type="submit" class="btn btn-approve">
+                                            Lưu thay đổi
+                                        </button>
+
+                                        <button
+                                            type="button"
+                                            class="btn btn-cancel"
+                                            onclick="toggleEdit(this.dataset.id)"
+                                            data-id="{{ cm[0] }}"
+                                        >
+                                            Hủy
+                                        </button>
+                                    </div>
+
+                                </form>
+                            </div>
+
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+            <h3>Chưa có chuyên mục nào</h3>
+            <p>Hãy tạo chuyên mục đầu tiên để bắt đầu xây dựng cộng đồng học tập.</p>
+        </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+<script>
+    function toggleEdit(id) {
+        const form = document.getElementById("edit-form-" + id);
+
+        if (!form) return;
+
+        form.classList.toggle("show");
+
+        if (form.classList.contains("show")) {
+            form.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
+        }
+    }
+</script>
+
+{% endblock %}

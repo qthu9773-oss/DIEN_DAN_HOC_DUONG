@@ -1,0 +1,566 @@
+
+{% extends "base.html" %}
+
+{% block title %}Đề xuất chuyên mục | EduForum{% endblock %}
+
+{% block content %}
+
+<style>
+/* ==========================================
+   EDUFORUM - PREMIUM SUGGESTION PAGE
+   LAVENDER GLASS / PEARL / SOFT BLUE
+========================================== */
+
+.de-xuat-wrapper {
+    position: relative;
+    max-width: 1000px;
+    margin: 48px auto 75px;
+    padding: 0 22px;
+    font-family: "Be Vietnam Pro", "Segoe UI", sans-serif;
+}
+
+/* Nền trang trí phía sau */
+
+.de-xuat-wrapper::before,
+.de-xuat-wrapper::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    filter: blur(55px);
+    pointer-events: none;
+}
+
+.de-xuat-wrapper::before {
+    width: 220px;
+    height: 220px;
+    top: 30px;
+    left: -75px;
+    background: rgba(190, 166, 235, 0.23);
+}
+
+.de-xuat-wrapper::after {
+    width: 230px;
+    height: 230px;
+    right: -75px;
+    bottom: 20px;
+    background: rgba(159, 198, 239, 0.23);
+}
+
+/* KHUNG CHÍNH */
+
+.de-xuat-card {
+    position: relative;
+    overflow: hidden;
+    padding: 46px 55px 42px;
+
+    background:
+        radial-gradient(
+            circle at 0% 0%,
+            rgba(224, 211, 250, 0.55),
+            transparent 38%
+        ),
+        radial-gradient(
+            circle at 100% 100%,
+            rgba(210, 230, 250, 0.48),
+            transparent 38%
+        ),
+        linear-gradient(
+            135deg,
+            #ffffff 0%,
+            #faf7ff 52%,
+            #f4f8ff 100%
+        );
+
+    border: 1px solid rgba(187, 170, 220, 0.55);
+    border-radius: 30px;
+
+    box-shadow:
+        0 24px 65px rgba(73, 55, 113, 0.12),
+        0 6px 18px rgba(102, 85, 144, 0.05),
+        inset 0 1px 2px rgba(255, 255, 255, 0.98);
+}
+
+/* Viền sáng */
+
+.de-xuat-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 8%;
+    width: 84%;
+    height: 4px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #a88bd9,
+        #91b9e9,
+        #c2a3e7,
+        transparent
+    );
+
+    border-radius: 0 0 10px 10px;
+}
+
+/* Ánh sáng trang trí */
+
+.de-xuat-card::after {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    top: -150px;
+    right: -100px;
+
+    border: 1px solid rgba(173, 150, 219, 0.18);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 22px rgba(173, 150, 219, 0.035),
+        0 0 0 45px rgba(173, 150, 219, 0.025);
+
+    pointer-events: none;
+}
+
+/* ==========================================
+   PHẦN TIÊU ĐỀ
+========================================== */
+
+.de-xuat-heading {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.de-xuat-icon {
+    width: 78px;
+    height: 78px;
+    margin: 0 auto 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 35px;
+
+    background: linear-gradient(
+        145deg,
+        #eee7fc,
+        #e4effd
+    );
+
+    border: 1px solid rgba(183, 164, 222, 0.5);
+    border-radius: 25px;
+
+    box-shadow:
+        0 9px 22px rgba(111, 87, 160, 0.11),
+        inset 0 1px 3px rgba(255,255,255,0.95);
+}
+
+.de-xuat-heading h1 {
+    margin: 0 0 13px;
+
+    color: #423157;
+    font-size: 34px;
+    font-weight: 900;
+    line-height: 1.4;
+    letter-spacing: -0.8px;
+}
+
+.de-xuat-heading p {
+    max-width: 590px;
+    margin: 0 auto;
+
+    color: #6b5e7d;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.9;
+}
+
+/* Đường nhấn tiêu đề */
+
+.de-xuat-heading::after {
+    content: "";
+    display: block;
+
+    width: 76px;
+    height: 4px;
+    margin: 21px auto 0;
+
+    background: linear-gradient(
+        90deg,
+        #a58ad6,
+        #8fb8e9
+    );
+
+    border-radius: 10px;
+}
+
+/* ==========================================
+   KHUNG HƯỚNG DẪN
+========================================== */
+
+.de-xuat-note {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 19px 21px;
+    margin-bottom: 31px;
+
+    color: #594773;
+
+    background: linear-gradient(
+        110deg,
+        rgba(235, 226, 251, 0.86),
+        rgba(231, 241, 253, 0.86)
+    );
+
+    border: 1px solid rgba(187, 169, 222, 0.58);
+    border-left: 4px solid #9879cc;
+    border-radius: 16px;
+
+    box-shadow: 0 5px 16px rgba(91, 71, 133, 0.045);
+
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.9;
+}
+
+.de-xuat-note strong {
+    color: #493263;
+    font-weight: 850;
+}
+
+/* ==========================================
+   CÁC TRƯỜNG NHẬP LIỆU
+========================================== */
+
+.de-xuat-group {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.de-xuat-group label {
+    display: block;
+    margin-bottom: 11px;
+
+    color: #49375f;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.de-xuat-group label span {
+    color: #d65e7b;
+    font-weight: 900;
+}
+
+.de-xuat-group input,
+.de-xuat-group textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 16px 19px;
+
+    color: #443751;
+    background: rgba(255, 255, 255, 0.86);
+
+    border: 1px solid rgba(188, 174, 213, 0.65);
+    border-radius: 15px;
+
+    outline: none;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.8;
+
+    box-shadow:
+        0 4px 14px rgba(81, 63, 119, 0.035),
+        inset 0 1px 2px rgba(255,255,255,0.95);
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease,
+        transform 0.25s ease;
+}
+
+.de-xuat-group input {
+    min-height: 55px;
+}
+
+.de-xuat-group textarea {
+    min-height: 165px;
+    resize: vertical;
+}
+
+.de-xuat-group input::placeholder,
+.de-xuat-group textarea::placeholder {
+    color: #a69bb2;
+    font-weight: 400;
+}
+
+.de-xuat-group input:hover,
+.de-xuat-group textarea:hover {
+    border-color: #b7a2dc;
+    background: #ffffff;
+}
+
+.de-xuat-group input:focus,
+.de-xuat-group textarea:focus {
+    background: #ffffff;
+    border-color: #9678ca;
+
+    box-shadow:
+        0 0 0 4px rgba(151, 124, 204, 0.12),
+        0 9px 22px rgba(91, 69, 135, 0.07);
+}
+
+.de-xuat-hint {
+    display: block;
+    margin-top: 9px;
+
+    color: #857992;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.8;
+}
+
+/* ==========================================
+   KHU VỰC NÚT THAO TÁC
+========================================== */
+
+.de-xuat-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 13px;
+
+    margin-top: 32px;
+    padding-top: 25px;
+
+    border-top: 1px solid rgba(175, 159, 204, 0.3);
+}
+
+.de-xuat-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 49px;
+    padding: 12px 25px;
+
+    border-radius: 14px;
+    border: 1px solid transparent;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: all 0.28s ease;
+}
+
+/* NÚT GỬI */
+
+.de-xuat-btn-submit {
+    color: #ffffff;
+
+    background: linear-gradient(
+        120deg,
+        #9275c7,
+        #7d8fd0,
+        #789bd5
+    );
+
+    box-shadow:
+        0 8px 19px rgba(111, 93, 169, 0.23),
+        inset 0 1px 1px rgba(255,255,255,0.3);
+}
+
+.de-xuat-btn-submit:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 13px 25px rgba(111, 93, 169, 0.3),
+        inset 0 1px 1px rgba(255,255,255,0.35);
+}
+
+.de-xuat-btn-submit:active {
+    transform: translateY(0);
+}
+
+/* NÚT QUAY LẠI */
+
+.de-xuat-btn-back {
+    color: #68577e;
+
+    background: rgba(255,255,255,0.78);
+    border-color: rgba(185, 170, 210, 0.65);
+
+    box-shadow: 0 4px 12px rgba(83, 65, 125, 0.04);
+}
+
+.de-xuat-btn-back:hover {
+    color: #654b91;
+    background: #f0eafb;
+    border-color: #bba6df;
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 700px) {
+    .de-xuat-wrapper {
+        margin: 28px auto 50px;
+        padding: 0 14px;
+    }
+
+    .de-xuat-card {
+        padding: 34px 23px 28px;
+        border-radius: 23px;
+    }
+
+    .de-xuat-heading h1 {
+        font-size: 27px;
+    }
+
+    .de-xuat-heading p {
+        font-size: 13px;
+    }
+
+    .de-xuat-icon {
+        width: 68px;
+        height: 68px;
+        border-radius: 21px;
+    }
+
+    .de-xuat-actions {
+        flex-direction: column-reverse;
+    }
+
+    .de-xuat-btn {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 400px) {
+    .de-xuat-card {
+        padding: 29px 17px 24px;
+    }
+
+    .de-xuat-heading h1 {
+        font-size: 24px;
+    }
+
+    .de-xuat-note {
+        padding: 15px;
+        font-size: 12px;
+    }
+}
+</style>
+
+<div class="de-xuat-wrapper">
+
+    <div class="de-xuat-card">
+
+        <!-- TIÊU ĐỀ -->
+        <div class="de-xuat-heading">
+
+            <div class="de-xuat-icon">💡</div>
+
+            <h1>Đề xuất chuyên mục mới</h1>
+
+            <p>
+                Bạn có ý tưởng về một chủ đề học tập thú vị?
+                Hãy chia sẻ với cộng đồng EduForum để cùng nhau
+                xây dựng không gian học tập phong phú hơn.
+            </p>
+
+        </div>
+
+        <!-- THÔNG TIN HƯỚNG DẪN -->
+        <div class="de-xuat-note">
+            <div>
+                📌 <strong>Lưu ý:</strong>
+                Chuyên mục bạn đề xuất sẽ được gửi đến quản trị viên
+                để xem xét. Chuyên mục chỉ xuất hiện chính thức sau khi
+                được phê duyệt.
+            </div>
+        </div>
+
+        <!-- BIỂU MẪU -->
+        <form method="POST"
+              action="{{ url_for('main.de_xuat_chuyen_muc') }}">
+
+            <div class="de-xuat-group">
+
+                <label for="ten_chuyen_muc">
+                    Tên chuyên mục <span>*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="ten_chuyen_muc"
+                    name="ten_chuyen_muc"
+                    placeholder="Ví dụ: Góc chia sẻ kinh nghiệm học tập"
+                    maxlength="100"
+                    required
+                >
+
+                <div class="de-xuat-hint">
+                    Nhập tên ngắn gọn, rõ ràng và thể hiện đúng chủ đề.
+                </div>
+
+            </div>
+
+            <div class="de-xuat-group">
+
+                <label for="mo_ta">
+                    Mô tả chuyên mục
+                </label>
+
+                <textarea
+                    id="mo_ta"
+                    name="mo_ta"
+                    placeholder="Hãy mô tả nội dung, mục đích và những chủ đề sẽ được chia sẻ trong chuyên mục này..."
+                    maxlength="1000"
+                ></textarea>
+
+                <div class="de-xuat-hint">
+                    Mô tả giúp quản trị viên hiểu rõ hơn về đề xuất của bạn.
+                </div>
+
+            </div>
+
+            <!-- NÚT THAO TÁC -->
+            <div class="de-xuat-actions">
+
+                <a href="{{ url_for('main.trang_chu') }}"
+                   class="de-xuat-btn de-xuat-btn-back">
+                    ← Quay lại
+                </a>
+
+                <button type="submit"
+                        class="de-xuat-btn de-xuat-btn-submit">
+                    🚀 Gửi đề xuất
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

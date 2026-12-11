@@ -1,0 +1,919 @@
+
+{% extends "base.html" %}
+
+{% block title %}Chi tiết tài khoản | EduForum{% endblock %}
+
+{% block content %}
+
+<style>
+/* =========================================
+   TỔNG THỂ
+========================================= */
+
+.account-detail-page {
+    width: 94%;
+    max-width: 1180px;
+    margin: 38px auto 70px;
+    color: #35415d;
+}
+
+.account-detail-page * {
+    box-sizing: border-box;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.detail-page-header {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 185px;
+    padding: 35px 25px;
+    margin-bottom: 28px;
+    overflow: hidden;
+    text-align: center;
+    border: 1px solid #e8eaff;
+    border-radius: 26px;
+    background:
+        radial-gradient(circle at 15% 15%, rgba(255,255,255,.9), transparent 30%),
+        linear-gradient(120deg, #dceaff, #eee5ff 55%, #ffe8f1);
+    box-shadow: 0 12px 35px rgba(100, 116, 180, .12);
+}
+
+.detail-page-header::before,
+.detail-page-header::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.detail-page-header::before {
+    width: 190px;
+    height: 190px;
+    top: -120px;
+    left: 8%;
+    background: rgba(255,255,255,.35);
+}
+
+.detail-page-header::after {
+    width: 170px;
+    height: 170px;
+    right: 5%;
+    bottom: -120px;
+    background: rgba(255,255,255,.4);
+}
+
+.detail-page-header > div:first-child {
+    position: relative;
+    z-index: 1;
+}
+
+.detail-page-header h1 {
+    margin: 0 0 15px;
+    color: #394b91;
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: -.8px;
+}
+
+.detail-page-header h1::after {
+    content: "";
+    display: block;
+    width: 72px;
+    height: 5px;
+    margin: 13px auto 0;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #7598ed, #a17cda, #eea6c4);
+}
+
+.detail-page-header p {
+    margin: 0;
+    color: #687493;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   HỒ SƠ THÀNH VIÊN
+========================================= */
+
+.account-profile-card {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 25px;
+    border: 1px solid #e9ecf7;
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: 0 9px 30px rgba(69, 84, 135, .07);
+}
+
+.account-profile-top {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 23px;
+    padding: 32px;
+    overflow: hidden;
+    border-bottom: 1px solid #edf0f8;
+    background:
+        radial-gradient(circle at 90% 10%, rgba(255,255,255,.8), transparent 28%),
+        linear-gradient(120deg, #eef4ff, #f5efff 60%, #fff0f5);
+}
+
+.account-profile-top::after {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    right: -60px;
+    bottom: -135px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.45);
+}
+
+.account-avatar {
+    position: relative;
+    z-index: 1;
+    width: 88px;
+    height: 88px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 5px solid rgba(255,255,255,.8);
+    border-radius: 27px;
+    background: linear-gradient(135deg, #718ce8, #a17cdb);
+    color: #fff;
+    font-size: 34px;
+    font-weight: 850;
+    box-shadow: 0 9px 22px rgba(111, 130, 220, .22);
+}
+
+.account-profile-name {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    min-width: 0;
+}
+
+.account-profile-name h2 {
+    margin: 0 0 9px;
+    color: #394b91;
+    font-size: 25px;
+    font-weight: 850;
+    overflow-wrap: anywhere;
+}
+
+.account-profile-name p {
+    margin: 0;
+    color: #8590aa;
+    font-size: 13px;
+}
+
+.account-profile-id {
+    position: relative;
+    z-index: 1;
+    align-self: flex-start;
+    padding: 10px 15px;
+    border: 1px solid #e0e5ff;
+    border-radius: 12px;
+    background: rgba(255,255,255,.85);
+    color: #6577cb;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* =========================================
+   NHÃN VAI TRÒ VÀ TRẠNG THÁI
+========================================= */
+
+.detail-role,
+.detail-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 12px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.detail-role.student {
+    background: #e8f5ff;
+    color: #3485bd;
+}
+
+.detail-role.teacher {
+    background: #f1eaff;
+    color: #8963bd;
+}
+
+.detail-role.admin {
+    background: #fff2df;
+    color: #b47b35;
+}
+
+.detail-status.status-hoat_dong {
+    background: #e6f8ed;
+    color: #328b65;
+}
+
+.detail-status.status-khoa {
+    background: #fff0f0;
+    color: #d45e68;
+}
+
+.detail-status.status-chua_dang_ky {
+    background: #f0f2f6;
+    color: #818ba0;
+}
+
+.detail-status.status-cho_xac_thuc {
+    background: #fff6e5;
+    color: #b58532;
+}
+
+.detail-status.status-da_xac_thuc {
+    background: #eaf4ff;
+    color: #4786c3;
+}
+
+/* =========================================
+   THÔNG TIN THÀNH VIÊN
+========================================= */
+
+.account-detail-body {
+    padding: 30px 32px 34px;
+}
+
+.detail-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.detail-section-heading::before {
+    content: "";
+    width: 5px;
+    height: 25px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #7894ed, #b58be0);
+}
+
+.detail-section-heading h3 {
+    margin: 0;
+    color: #394b91;
+    font-size: 19px;
+    font-weight: 850;
+}
+
+.account-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.account-detail-item {
+    position: relative;
+    min-width: 0;
+    padding: 19px 20px;
+    border: 1px solid #edf0f7;
+    border-radius: 15px;
+    background: #fafbff;
+    transition: .25s ease;
+}
+
+.account-detail-item:hover {
+    transform: translateY(-3px);
+    border-color: #dce3ff;
+    background: #f6f8ff;
+    box-shadow: 0 7px 17px rgba(90, 110, 180, .07);
+}
+
+.account-detail-item label {
+    display: block;
+    margin-bottom: 10px;
+    color: #929bb0;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.account-detail-item strong {
+    display: block;
+    color: #3e4d70;
+    font-size: 14px;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   KHU VỰC QUẢN TRỊ
+========================================= */
+
+.account-management-heading {
+    text-align: center;
+    padding: 25px 30px;
+    margin: 38px 0 24px;
+
+    background: linear-gradient(
+        135deg,
+        #dceeff 0%,
+        #e9e4ff 55%,
+        #fce5f1 100%
+    );
+
+    border: 1px solid #d4def5;
+    border-radius: 22px;
+
+    box-shadow:
+        0 8px 22px rgba(103, 125, 190, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.account-management-heading h2 {
+    margin: 0 0 9px;
+    color: #344b83;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.account-management-heading p {
+    margin: 0;
+    color: #5c6685;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+.account-management-area {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.account-management-card {
+    position: relative;
+    min-width: 0;
+    padding: 25px;
+    overflow: hidden;
+    border: 1px solid #e9edf7;
+    border-radius: 21px;
+    background: #fff;
+    box-shadow: 0 7px 23px rgba(69, 84, 135, .055);
+    transition: .25s ease;
+}
+
+.account-management-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 27px rgba(69, 84, 135, .10);
+}
+
+.management-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 13px;
+}
+
+.management-icon {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: #edf0ff;
+}
+
+.management-card-heading h3 {
+    margin: 0;
+    color: #394b91;
+    font-size: 16px;
+    font-weight: 850;
+}
+
+.management-description {
+    min-height: 43px;
+    margin: 0 0 20px;
+    color: #8993a9;
+    font-size: 12px;
+    line-height: 1.75;
+}
+
+/* =========================================
+   FORM CẬP NHẬT
+========================================= */
+
+.account-update-form label {
+    display: block;
+    margin-bottom: 9px;
+    color: #596782;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.account-update-form input {
+    width: 100%;
+    height: 47px;
+    padding: 0 14px;
+    margin-bottom: 16px;
+    border: 1px solid #e1e6f1;
+    border-radius: 11px;
+    outline: none;
+    background: #fafbff;
+    color: #3e4d70;
+    font-family: inherit;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.account-update-form input:focus {
+    border-color: #8293e5;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(115, 135, 225, .10);
+}
+
+/* =========================================
+   NÚT THAO TÁC
+========================================= */
+
+.account-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 19px;
+    border: none;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .22s ease;
+}
+
+.account-btn:hover {
+    transform: translateY(-2px);
+}
+
+.account-btn.primary {
+    background: linear-gradient(120deg, #7188e7, #9278d7);
+    color: #fff;
+    box-shadow: 0 6px 14px rgba(111, 130, 220, .17);
+}
+
+.account-btn.primary:hover {
+    box-shadow: 0 9px 18px rgba(111, 130, 220, .25);
+}
+
+.account-btn.success {
+    background: #e5f7ec;
+    color: #27845b;
+}
+
+.account-btn.success:hover {
+    background: #d1f0dc;
+}
+
+.account-btn.danger {
+    background: #fff0f0;
+    color: #d0525e;
+}
+
+.account-btn.danger:hover {
+    background: #ffdddd;
+}
+
+.account-btn.secondary {
+    background: #eff1ff;
+    color: #6576c9;
+}
+
+.account-btn.secondary:hover {
+    background: #e1e6ff;
+}
+
+/* =========================================
+   THÔNG BÁO TRẠNG THÁI
+========================================= */
+
+.account-state-notice {
+    padding: 15px 16px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.75;
+}
+
+.account-state-notice.active {
+    border: 1px solid #d8f0e2;
+    background: #edfaf2;
+    color: #328b65;
+}
+
+.account-state-notice.locked {
+    border: 1px solid #f7dddd;
+    background: #fff3f3;
+    color: #c75a63;
+}
+
+.account-state-notice.pending {
+    border: 1px solid #f5e9c9;
+    background: #fff9eb;
+    color: #a27c32;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.account-detail-footer {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-top: 27px;
+    padding-top: 22px;
+    border-top: 1px solid #edf0f7;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 800px) {
+    .account-management-area {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .account-detail-page {
+        width: 92%;
+        margin-top: 22px;
+    }
+
+    .detail-page-header {
+        min-height: 155px;
+        padding: 25px 17px;
+        border-radius: 20px;
+    }
+
+    .detail-page-header h1 {
+        font-size: 27px;
+    }
+
+    .detail-page-header p {
+        font-size: 12px;
+    }
+
+    .account-profile-top {
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 22px 19px;
+    }
+
+    .account-avatar {
+        width: 65px;
+        height: 65px;
+        border-radius: 20px;
+    }
+
+    .account-profile-name {
+        flex-basis: calc(100% - 85px);
+    }
+
+    .account-profile-name h2 {
+        font-size: 19px;
+    }
+
+    .account-profile-id {
+        margin-left: 80px;
+        font-size: 11px;
+    }
+
+    .account-detail-body {
+        padding: 23px 18px;
+    }
+
+    .account-detail-grid {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .account-detail-item {
+        padding: 16px;
+    }
+
+    .account-management-card {
+        padding: 21px 18px;
+    }
+
+    .management-description {
+        min-height: auto;
+    }
+
+    .account-btn {
+        width: 100%;
+    }
+
+    .account-detail-footer {
+        display: block;
+    }
+}
+</style>
+
+<section class="account-detail-page">
+
+    <!-- HEADER -->
+    <div class="detail-page-header">
+        <div>
+            <h1>Chi tiết tài khoản</h1>
+            <p>
+                Theo dõi hồ sơ thành viên và quản lý tài khoản
+                trong cộng đồng học đường EduForum.
+            </p>
+        </div>
+    </div>
+
+    <!-- HỒ SƠ THÀNH VIÊN -->
+    <div class="account-profile-card">
+
+        <div class="account-profile-top">
+
+            <div class="account-avatar">👤</div>
+
+            <div class="account-profile-name">
+                <h2>{{ tai_khoan[2] }}</h2>
+                <p>Hồ sơ thành viên EduForum</p>
+            </div>
+
+            <div class="account-profile-id">
+                ID #{{ tai_khoan[0] }}
+            </div>
+
+        </div>
+
+        <div class="account-detail-body">
+
+            <div class="detail-section-heading">
+                <h3>Thông tin thành viên</h3>
+            </div>
+
+            <div class="account-detail-grid">
+
+                <div class="account-detail-item">
+                    <label>Mã định danh</label>
+                    <strong>{{ tai_khoan[1] }}</strong>
+                </div>
+
+                <div class="account-detail-item">
+                    <label>Họ và tên</label>
+                    <strong>{{ tai_khoan[2] }}</strong>
+                </div>
+
+                <div class="account-detail-item">
+                    <label>Vai trò</label>
+
+                    <strong>
+                        {% if tai_khoan[3] == "hoc_sinh" %}
+                            <span class="detail-role student">Học sinh</span>
+                        {% elif tai_khoan[3] == "giao_vien" %}
+                            <span class="detail-role teacher">Giáo viên</span>
+                        {% else %}
+                            <span class="detail-role admin">Quản trị viên</span>
+                        {% endif %}
+                    </strong>
+                </div>
+
+                <div class="account-detail-item">
+                    <label>Địa chỉ Gmail</label>
+                    <strong>{{ tai_khoan[4] or "Chưa đăng ký" }}</strong>
+                </div>
+
+                <div class="account-detail-item">
+                    <label>Trạng thái tài khoản</label>
+
+                    <strong>
+                        <span class="detail-status status-{{ tai_khoan[5] }}">
+                            {% if tai_khoan[5] == "chua_dang_ky" %}
+                                Chưa đăng ký
+                            {% elif tai_khoan[5] == "cho_xac_thuc" %}
+                                Chờ xác thực
+                            {% elif tai_khoan[5] == "da_xac_thuc" %}
+                                Đã xác thực
+                            {% elif tai_khoan[5] == "hoat_dong" %}
+                                Hoạt động
+                            {% elif tai_khoan[5] == "khoa" %}
+                                Đã khóa
+                            {% else %}
+                                {{ tai_khoan[5] }}
+                            {% endif %}
+                        </span>
+                    </strong>
+                </div>
+
+                <div class="account-detail-item">
+                    <label>Ngày tạo tài khoản</label>
+                    <strong>{{ tai_khoan[6] or "Chưa có thông tin" }}</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- KHU VỰC QUẢN TRỊ -->
+    <div class="account-management-heading">
+        <h2>Quản lý tài khoản</h2>
+        <p>Thực hiện các thao tác cập nhật thông tin và kiểm soát quyền truy cập.</p>
+    </div>
+
+    <div class="account-management-area">
+
+        <!-- CẬP NHẬT HỌ TÊN HỌC SINH -->
+        {% if tai_khoan[3] == "hoc_sinh" %}
+
+        <div class="account-management-card">
+
+            <div class="management-card-heading">
+                <div class="management-icon"></div>
+                <h3>Cập nhật họ tên học sinh</h3>
+            </div>
+
+            <p class="management-description">
+                Chỉnh sửa họ tên học sinh khi thông tin hiện tại
+                chưa chính xác hoặc cần điều chỉnh.
+            </p>
+
+            <form
+                method="POST"
+                action="{{ url_for(
+                    'main.cap_nhat_ho_ten_hoc_sinh',
+                    tai_khoan_id=tai_khoan[0]
+                ) }}"
+                class="account-update-form"
+                onsubmit="return confirm('Bạn có chắc chắn muốn cập nhật họ tên học sinh này?');"
+            >
+
+                <label for="ho_ten_moi">Họ tên mới</label>
+
+                <input
+                    type="text"
+                    id="ho_ten_moi"
+                    name="ho_ten_moi"
+                    value="{{ tai_khoan[2] }}"
+                    required
+                    maxlength="150"
+                    placeholder="Nhập họ tên học sinh"
+                >
+
+                <button type="submit" class="account-btn primary">
+                    Lưu họ tên
+                </button>
+
+            </form>
+
+        </div>
+
+        {% endif %}
+
+        <!-- CẬP NHẬT MÃ ĐỊNH DANH -->
+        <div class="account-management-card">
+
+            <div class="management-card-heading">
+                <div class="management-icon"></div>
+                <h3>Cập nhật mã định danh</h3>
+            </div>
+
+            <p class="management-description">
+                Thay đổi mã định danh của thành viên khi cần thiết.
+                Mã mới phải hợp lệ và chưa được sử dụng.
+            </p>
+
+            <form
+                method="POST"
+                action="{{ url_for(
+                    'main.cap_nhat_ma_dinh_danh',
+                    tai_khoan_id=tai_khoan[0]
+                ) }}"
+                class="account-update-form"
+            >
+
+                <label for="ma_moi">Mã định danh mới</label>
+
+                <input
+                    type="text"
+                    id="ma_moi"
+                    name="ma_moi"
+                    value="{{ tai_khoan[1] }}"
+                    required
+                    maxlength="30"
+                >
+
+                <button type="submit" class="account-btn primary">
+                    Lưu mã định danh
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- KHÓA / MỞ KHÓA -->
+        <div class="account-management-card">
+
+            <div class="management-card-heading">
+                <div class="management-icon"></div>
+                <h3>Trạng thái tài khoản</h3>
+            </div>
+
+            <p class="management-description">
+                Kiểm soát quyền truy cập hệ thống của thành viên
+                thông qua trạng thái tài khoản.
+            </p>
+
+            {% if tai_khoan[5] == "khoa" %}
+
+                <div class="account-state-notice locked">
+                    Tài khoản hiện đang bị khóa và không thể truy cập hệ thống.
+                </div>
+
+                <form
+                    method="POST"
+                    action="{{ url_for(
+                        'main.doi_trang_thai_tai_khoan',
+                        tai_khoan_id=tai_khoan[0]
+                    ) }}"
+                    onsubmit="return confirm('Bạn có chắc chắn muốn mở khóa tài khoản này?');"
+                >
+                    <input
+                        type="hidden"
+                        name="trang_thai_moi"
+                        value="hoat_dong"
+                    >
+
+                    <button type="submit" class="account-btn success">
+                        Mở khóa tài khoản
+                    </button>
+                </form>
+
+            {% elif tai_khoan[5] == "hoat_dong" %}
+
+                <div class="account-state-notice active">
+                    Tài khoản đang hoạt động bình thường.
+                </div>
+
+                <form
+                    method="POST"
+                    action="{{ url_for(
+                        'main.doi_trang_thai_tai_khoan',
+                        tai_khoan_id=tai_khoan[0]
+                    ) }}"
+                    onsubmit="return confirm('Bạn có chắc chắn muốn khóa tài khoản này?');"
+                >
+                    <input
+                        type="hidden"
+                        name="trang_thai_moi"
+                        value="khoa"
+                    >
+
+                    <button type="submit" class="account-btn danger">
+                        Khóa tài khoản
+                    </button>
+                </form>
+
+            {% else %}
+
+                <div class="account-state-notice pending">
+                    Tài khoản chưa hoàn tất đăng ký hoặc xác thực.
+                    Không thể khóa hoặc mở khóa bằng thao tác này.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- QUAY LẠI -->
+    <div class="account-detail-footer">
+
+        <a
+            href="{{ url_for('main.quan_ly_tai_khoan') }}"
+            class="account-btn secondary"
+        >
+            Quay lại danh sách tài khoản
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,690 @@
+
+{% extends "base.html" %}
+
+{% block title %}Trang chủ | EduForum{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO ================= -->
+
+<section class="home-hero">
+    <div class="container home-hero-inner">
+
+        <div class="home-hero-content">
+
+            <span class="home-eyebrow">CỘNG ĐỒNG HỌC SINH THPT</span>
+
+            <h1>
+                Nơi tri thức<br>
+                <span>được kết nối.</span>
+            </h1>
+
+            <p>
+                Chia sẻ kiến thức, trao đổi kinh nghiệm học tập
+                và kết nối với cộng đồng học sinh THPT trên
+                hành trình khám phá tri thức.
+            </p>
+
+            <div class="home-hero-actions">
+                <a href="#bai-viet" class="btn-primary">
+                    Khám phá diễn đàn
+                </a>
+
+                <a href="#gioi-thieu" class="btn-outline">
+                    Tìm hiểu EduForum
+                </a>
+            </div>
+
+            <div class="home-hero-note">
+                Học tập tích cực – Kết nối văn minh – Cùng nhau phát triển
+            </div>
+
+        </div>
+
+        <div class="home-hero-visual">
+
+            <div class="home-visual-decoration decoration-one"></div>
+            <div class="home-visual-decoration decoration-two"></div>
+
+            <div class="home-visual-card">
+
+                <div class="home-visual-label">
+                    KHÔNG GIAN HỌC TẬP
+                </div>
+
+                <div class="home-visual-symbol">
+                    📚
+                </div>
+
+                <h2>Góc học tập</h2>
+
+                <p>
+                    Mỗi chia sẻ là một cơ hội
+                    để cùng nhau tiến bộ.
+                </p>
+
+                <div class="home-visual-bottom">
+                    <span>Khám phá</span>
+                    <span>Chia sẻ</span>
+                    <span>Kết nối</span>
+                </div>
+
+            </div>
+
+            <div class="home-floating-card floating-top">
+                Cùng nhau học tập
+            </div>
+
+            <div class="home-floating-card floating-bottom">
+                Lan tỏa tri thức
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= GIÁ TRỊ CỘNG ĐỒNG ================= -->
+
+<section class="home-features" id="gioi-thieu">
+
+    <div class="container">
+
+        <div class="home-section-heading">
+            <span class="section-label">KHÁM PHÁ EDUFORUM</span>
+
+            <h2>Một không gian, nhiều giá trị</h2>
+
+            <p>
+                Không chỉ là nơi đăng bài, mà còn là nơi
+                mỗi thành viên cùng học hỏi và trưởng thành.
+            </p>
+        </div>
+
+        <div class="home-feature-grid">
+
+            <div class="home-feature-card feature-purple">
+                <div class="home-feature-number">01</div>
+
+                <div class="home-feature-icon">💬</div>
+
+                <h3>Trao đổi kiến thức</h3>
+
+                <p>
+                    Đặt câu hỏi, chia sẻ góc nhìn và cùng nhau
+                    giải đáp những vấn đề trong học tập.
+                </p>
+            </div>
+
+            <div class="home-feature-card feature-blue">
+                <div class="home-feature-number">02</div>
+
+                <div class="home-feature-icon">📖</div>
+
+                <h3>Chia sẻ tài liệu</h3>
+
+                <p>
+                    Chia sẻ tài liệu, kinh nghiệm và phương pháp
+                    học tập hữu ích với cộng đồng.
+                </p>
+            </div>
+
+            <div class="home-feature-card feature-pink">
+                <div class="home-feature-number">03</div>
+
+                <div class="home-feature-icon">🤝</div>
+
+                <h3>Kết nối bạn bè</h3>
+
+                <p>
+                    Giao lưu, trò chuyện và kết nối với
+                    những thành viên có cùng sở thích.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= KHU VỰC DIỄN ĐÀN ================= -->
+
+<section class="home-community" id="bai-viet">
+
+    <div class="container">
+
+        <div class="home-community-heading">
+
+            <div>
+                <span class="section-label">KHÔNG GIAN CHIA SẺ</span>
+
+                <h2>Khám phá cộng đồng</h2>
+
+                <p>
+                    Những câu chuyện, kiến thức và chia sẻ
+                    mới nhất từ các thành viên EduForum.
+                </p>
+            </div>
+
+            {% if session.get('tai_khoan') and session.get('tai_khoan').get('vai_tro') in ['hoc_sinh', 'giao_vien'] %}
+                <a href="{{ url_for('main.tao_bai_viet') }}"
+                   class="btn-primary home-create-button">
+                    + Đăng bài viết
+                </a>
+            {% endif %}
+
+        </div>
+
+
+        <!-- BỐ CỤC HAI CỘT -->
+
+        <div class="home-community-layout">
+
+            <!-- CỘT BÀI VIẾT -->
+
+            <div class="home-post-column">
+
+                <div class="home-search-panel">
+
+                    <div class="home-search-heading">
+                        <h3>Tìm kiếm nội dung</h3>
+                        <p>
+                            Tìm những chủ đề bạn đang quan tâm.
+                        </p>
+                    </div>
+
+                    <form
+                        method="GET"
+                        action="{{ url_for('main.trang_chu') }}"
+                        class="post-search-form home-search-form"
+                        id="postSearchForm"
+                        data-search-url="{{ url_for('main.tim_kiem_bai_viet_ajax') }}"
+                    >
+
+                        <div class="search-input">
+                            <span>🔍</span>
+
+                            <input
+                                type="text"
+                                id="searchKeyword"
+                                name="tu_khoa"
+                                placeholder="Nhập từ khóa bạn muốn tìm..."
+                                value="{{ tu_khoa or '' }}"
+                            >
+                        </div>
+
+                        <select name="chuyen_muc_id" id="searchCategory">
+
+                            <option value="">
+                                Tất cả chuyên mục
+                            </option>
+
+                            {% for chuyen_muc in danh_sach_chuyen_muc %}
+
+                                <option
+                                    value="{{ chuyen_muc[0] }}"
+                                    {% if chuyen_muc_id|string == chuyen_muc[0]|string %}selected{% endif %}
+                                >
+                                    {{ chuyen_muc[1] }}
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                        <button
+                            type="submit"
+                            class="btn-primary"
+                            id="searchButton"
+                        >
+                            Tìm kiếm
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn-outline"
+                            id="clearSearchButton"
+                            {% if not tu_khoa and not chuyen_muc_id %}hidden{% endif %}
+                        >
+                            Xóa bộ lọc
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- TIÊU ĐỀ DANH SÁCH BÀI VIẾT -->
+
+                <div class="home-post-heading">
+
+                    <div>
+                        <h3>Bài viết mới nhất</h3>
+
+                        <p>
+                            Cập nhật những chia sẻ từ cộng đồng.
+                        </p>
+                    </div>
+
+                    <span class="post-count" id="postCount">
+                        {{ danh_sach_bai_viet|length }} bài viết
+                    </span>
+
+                </div>
+
+
+                <p
+                    id="searchMessage"
+                    class="home-search-message"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                ></p>
+
+
+                <!-- DANH SÁCH BÀI VIẾT -->
+
+                <div class="post-list home-post-list" id="postList">
+
+                    {% for bai_viet in danh_sach_bai_viet %}
+
+                        <article class="post-card home-post-card">
+
+                            <div class="post-card-icon">
+                                📚
+                            </div>
+
+                            <div class="post-card-content">
+
+                                <span class="post-category">
+                                    📂 {{ bai_viet[4] }}
+                                </span>
+
+                                <h3>{{ bai_viet[1] }}</h3>
+
+                                <p class="post-excerpt">
+                                    {{ bai_viet[2] | truncate(250, True, '...') }}
+                                </p>
+
+                                <div class="post-meta">
+
+                                    <span>
+                                        👤 {{ bai_viet[3] }}
+                                    </span>
+
+                                    {% if bai_viet[5] %}
+                                        <span>
+                                            📅 {{ bai_viet[5].strftime('%d/%m/%Y %H:%M') }}
+                                        </span>
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+                            <div class="post-card-action">
+
+                                <a
+                                    href="{{ url_for('main.chi_tiet_bai_viet', bai_viet_id=bai_viet[0]) }}"
+                                    class="post-arrow"
+                                    aria-label="Đọc bài viết {{ bai_viet[1] }}"
+                                    title="Đọc bài viết"
+                                >→</a>
+
+                            </div>
+
+                        </article>
+
+                    {% else %}
+
+                        <div class="empty-posts">
+
+                            <div>📝</div>
+
+                            {% if tu_khoa or chuyen_muc_id %}
+
+                                <h3>Không tìm thấy bài viết phù hợp</h3>
+
+                                <p>
+                                    Hãy thử thay đổi từ khóa
+                                    hoặc chọn chuyên mục khác.
+                                </p>
+
+                            {% else %}
+
+                                <h3>Chưa có bài viết nào</h3>
+
+                                <p>
+                                    Hãy tham gia diễn đàn để trở thành
+                                    người chia sẻ đầu tiên!
+                                </p>
+
+                            {% endif %}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <!-- CỘT CHUYÊN MỤC -->
+
+            <aside class="home-sidebar">
+
+                <div class="home-sidebar-card">
+
+                    <div class="home-sidebar-heading">
+
+                        <span class="section-label">
+                            KHÁM PHÁ
+                        </span>
+
+                        <h3>Chủ đề nổi bật</h3>
+
+                        <p>
+                            Lựa chọn lĩnh vực bạn quan tâm.
+                        </p>
+
+                    </div>
+
+
+                    <div class="home-sidebar-categories">
+
+                        {% for chuyen_muc in danh_sach_chuyen_muc %}
+
+                            <a
+                                href="{{ url_for('main.trang_chu', chuyen_muc_id=chuyen_muc[0]) }}#bai-viet"
+                                class="home-sidebar-category"
+                            >
+
+                                <span class="home-category-symbol">
+                                    📚
+                                </span>
+
+                                <span class="home-category-content">
+
+                                    <strong>
+                                        {{ chuyen_muc[1] }}
+                                    </strong>
+
+                                    <small>
+                                        {{ chuyen_muc[2] or "Khám phá và chia sẻ kiến thức." }}
+                                    </small>
+
+                                </span>
+
+                                <span class="home-category-arrow">
+                                    →
+                                </span>
+
+                            </a>
+
+                        {% else %}
+
+                            <div class="home-sidebar-empty">
+                                Chưa có chuyên mục nào được kích hoạt.
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+
+                <div class="home-sidebar-note">
+
+                    <div class="home-sidebar-note-label">
+                        EDUFORUM
+                    </div>
+
+                    <h3>
+                        Mỗi chia sẻ đều có giá trị.
+                    </h3>
+
+                    <p>
+                        Hãy cùng xây dựng một cộng đồng
+                        học tập tích cực, văn minh và thân thiện.
+                    </p>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= JAVASCRIPT TÌM KIẾM AJAX ================= -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("postSearchForm");
+    const keywordInput = document.getElementById("searchKeyword");
+    const categorySelect = document.getElementById("searchCategory");
+    const searchButton = document.getElementById("searchButton");
+    const clearButton = document.getElementById("clearSearchButton");
+    const postList = document.getElementById("postList");
+    const postCount = document.getElementById("postCount");
+    const searchMessage = document.getElementById("searchMessage");
+
+    if (!form || !postList) {
+        return;
+    }
+
+    const searchUrl = form.dataset.searchUrl;
+
+
+    function hienThiKhongCoBaiViet() {
+
+        const emptyBox = document.createElement("div");
+        emptyBox.className = "empty-posts";
+
+        const icon = document.createElement("div");
+        icon.textContent = "📝";
+
+        const title = document.createElement("h3");
+        title.textContent = "Không tìm thấy bài viết phù hợp";
+
+        const description = document.createElement("p");
+        description.textContent =
+            "Hãy thử thay đổi từ khóa hoặc chọn chuyên mục khác.";
+
+        emptyBox.appendChild(icon);
+        emptyBox.appendChild(title);
+        emptyBox.appendChild(description);
+
+        postList.replaceChildren(emptyBox);
+    }
+
+
+    function taoTheBaiViet(baiViet) {
+
+        const article = document.createElement("article");
+        article.className = "post-card home-post-card";
+
+        const icon = document.createElement("div");
+        icon.className = "post-card-icon";
+        icon.textContent = "📚";
+
+        const content = document.createElement("div");
+        content.className = "post-card-content";
+
+        const category = document.createElement("span");
+        category.className = "post-category";
+        category.textContent = "📂 " + baiViet.ten_chuyen_muc;
+
+        const title = document.createElement("h3");
+        title.textContent = baiViet.tieu_de;
+
+        const excerpt = document.createElement("p");
+        excerpt.className = "post-excerpt";
+
+        const noiDung = baiViet.noi_dung || "";
+
+        excerpt.textContent = noiDung.length > 250
+            ? noiDung.substring(0, 250) + "..."
+            : noiDung;
+
+        const meta = document.createElement("div");
+        meta.className = "post-meta";
+
+        const author = document.createElement("span");
+        author.textContent = "👤 " + baiViet.ho_ten;
+
+        meta.appendChild(author);
+
+        if (baiViet.ngay_dang) {
+            const date = document.createElement("span");
+            date.textContent = "📅 " + baiViet.ngay_dang;
+            meta.appendChild(date);
+        }
+
+        content.appendChild(category);
+        content.appendChild(title);
+        content.appendChild(excerpt);
+        content.appendChild(meta);
+
+        const action = document.createElement("div");
+        action.className = "post-card-action";
+
+        const arrow = document.createElement("a");
+        arrow.className = "post-arrow";
+        arrow.textContent = "→";
+        arrow.title = "Đọc bài viết";
+        arrow.setAttribute(
+            "aria-label",
+            "Đọc bài viết " + (baiViet.tieu_de || "")
+        );
+
+        if (baiViet.bai_viet_id) {
+            arrow.href = "/bai-viet/" +
+                encodeURIComponent(String(baiViet.bai_viet_id));
+        }
+
+        action.appendChild(arrow);
+
+        article.appendChild(icon);
+        article.appendChild(content);
+        article.appendChild(action);
+
+        return article;
+    }
+
+
+    function capNhatDanhSach(danhSach) {
+
+        postList.replaceChildren();
+
+        if (!danhSach || danhSach.length === 0) {
+            hienThiKhongCoBaiViet();
+            return;
+        }
+
+        const fragment = document.createDocumentFragment();
+
+        danhSach.forEach(function (baiViet) {
+            fragment.appendChild(taoTheBaiViet(baiViet));
+        });
+
+        postList.appendChild(fragment);
+    }
+
+
+    async function thucHienTimKiem() {
+
+        const tuKhoa = keywordInput.value.trim();
+        const chuyenMucId = categorySelect.value;
+
+        const params = new URLSearchParams();
+
+        params.append("tu_khoa", tuKhoa);
+        params.append("chuyen_muc_id", chuyenMucId);
+
+        searchButton.disabled = true;
+        searchButton.textContent = "Đang tìm...";
+
+        searchMessage.hidden = false;
+        searchMessage.textContent = "Đang tìm kiếm bài viết...";
+
+        try {
+
+            const response = await fetch(
+                searchUrl + "?" + params.toString(),
+                {
+                    method: "GET",
+                    headers: {
+                        "X-Requested-With": "XMLHttpRequest"
+                    }
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || !data.thanh_cong) {
+                throw new Error(
+                    data.thong_bao || "Không thể tìm kiếm bài viết."
+                );
+            }
+
+            capNhatDanhSach(data.danh_sach_bai_viet);
+
+            postCount.textContent = data.so_luong + " bài viết";
+
+            clearButton.hidden = !tuKhoa && !chuyenMucId;
+
+            searchMessage.textContent =
+                "Tìm thấy " + data.so_luong + " bài viết phù hợp.";
+
+            if (data.so_luong === 0) {
+                searchMessage.textContent =
+                    "Không tìm thấy bài viết phù hợp với nội dung tìm kiếm.";
+            }
+
+        } catch (error) {
+
+            console.error("Lỗi tìm kiếm:", error);
+
+            searchMessage.textContent =
+                error.message || "Đã xảy ra lỗi khi tìm kiếm.";
+
+        } finally {
+
+            searchButton.disabled = false;
+            searchButton.textContent = "Tìm kiếm";
+        }
+    }
+
+
+    form.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        thucHienTimKiem();
+    });
+
+
+    clearButton.addEventListener("click", function () {
+
+        keywordInput.value = "";
+        categorySelect.value = "";
+
+        thucHienTimKiem();
+    });
+
+});
+
+</script>
+
+{% endblock %}

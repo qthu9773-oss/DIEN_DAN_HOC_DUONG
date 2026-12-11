@@ -1,0 +1,923 @@
+
+{% extends "base.html" %}
+
+{% block title %}Tin nhắn | EduForum{% endblock %}
+
+{% block content %}
+
+<style>
+/* =========================================
+   1. TỔNG THỂ
+========================================= */
+
+.chat-page {
+    max-width: 1280px;
+    margin: 38px auto 65px;
+    padding: 0 22px;
+    color: #394766;
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+.chat-page * {
+    box-sizing: border-box;
+}
+
+.chat-heading {
+    padding: 27px 30px;
+    margin-bottom: 25px;
+    text-align: center;
+    background: linear-gradient(135deg, #dceeff, #e9e4ff 55%, #fce5f1);
+    border: 1px solid #d9def3;
+    border-radius: 23px;
+    box-shadow: 0 8px 23px rgba(103, 125, 190, .12);
+}
+
+.chat-heading h1 {
+    margin: 0 0 10px;
+    color: #344b83;
+    font-size: 30px;
+    font-weight: 850;
+    letter-spacing: -.5px;
+}
+
+.chat-heading h1::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 4px;
+    margin: 12px auto 0;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #6d9de8, #a78be8, #e6a6c8);
+}
+
+.chat-heading p {
+    margin: 0;
+    color: #596786;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   2. KHUNG NHẮN TIN CHÍNH
+========================================= */
+
+.chat-container {
+    display: grid;
+    grid-template-columns: 330px minmax(0, 1fr);
+    height: min(740px, calc(100vh - 250px));
+    min-height: 620px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e0e6f2;
+    border-radius: 24px;
+    box-shadow: 0 12px 38px rgba(64, 83, 130, .11);
+}
+
+/* =========================================
+   3. CỘT DANH SÁCH THÀNH VIÊN
+========================================= */
+
+.chat-sidebar {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background: #f7f8fd;
+    border-right: 1px solid #e5e9f2;
+}
+
+.sidebar-header {
+    padding: 24px 21px 19px;
+    background: #fff;
+    border-bottom: 1px solid #e8ebf3;
+}
+
+.sidebar-header h2 {
+    margin: 0;
+    color: #3c5184;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.sidebar-header p {
+    margin: 6px 0 0;
+    color: #8993a9;
+    font-size: 12px;
+}
+
+/* Tìm kiếm */
+
+.member-search {
+    display: block;
+    width: 100%;
+    height: 44px;
+    margin-top: 17px;
+    padding: 0 14px;
+    color: #43516f;
+    background: #f7f9fd;
+    border: 1px solid #e0e6f1;
+    border-radius: 11px;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+    transition: .2s ease;
+}
+
+.member-search::placeholder {
+    color: #9ba5b9;
+}
+
+.member-search:focus {
+    background: #fff;
+    border-color: #91aee4;
+    box-shadow: 0 0 0 4px rgba(117, 157, 225, .12);
+}
+
+/* Danh sách */
+
+.conversation-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 7px 0 15px;
+}
+
+.conversation-list::-webkit-scrollbar,
+.chat-messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+.conversation-list::-webkit-scrollbar-thumb,
+.chat-messages::-webkit-scrollbar-thumb {
+    background: #d7dfef;
+    border-radius: 20px;
+}
+
+.conversation-list::-webkit-scrollbar-track,
+.chat-messages::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Tiêu đề nhóm */
+
+.sidebar-section-title {
+    padding: 17px 20px 9px;
+    color: #8995ad;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+}
+
+/* Thành viên */
+
+.conversation-item,
+.new-member-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+    margin: 4px 10px;
+    padding: 12px 11px;
+    color: #43516f;
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    transition: .2s ease;
+}
+
+.conversation-item:hover,
+.new-member-item:hover {
+    background: #fff;
+    border-color: #e2e7f1;
+    box-shadow: 0 4px 13px rgba(72, 91, 137, .06);
+}
+
+.conversation-item.active {
+    background: linear-gradient(120deg, #e4edff, #eee9ff);
+    border-color: #d6dff5;
+    box-shadow: 0 4px 12px rgba(103, 125, 190, .09);
+}
+
+/* Avatar chữ cái đầu */
+
+.avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    flex: 0 0 45px;
+    color: #fff;
+    background: linear-gradient(140deg, #8da9e4, #9b8bd2);
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: 800;
+    box-shadow: 0 4px 10px rgba(113, 131, 190, .17);
+}
+
+.conversation-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.conversation-name {
+    margin-bottom: 5px;
+    overflow: hidden;
+    color: #435277;
+    font-size: 12px;
+    font-weight: 800;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.conversation-last {
+    overflow: hidden;
+    color: #929bb0;
+    font-size: 10px;
+    line-height: 1.5;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.member-action {
+    flex: 0 0 auto;
+    padding: 7px 10px;
+    color: #617db4;
+    background: #e9efff;
+    border-radius: 9px;
+    font-size: 10px;
+    font-weight: 750;
+    white-space: nowrap;
+    transition: .2s;
+}
+
+.new-member-item:hover .member-action {
+    color: #fff;
+    background: #819bd5;
+}
+
+.empty-conversations,
+.no-search-result {
+    padding: 22px 16px;
+    color: #929bb0;
+    font-size: 12px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.no-search-result {
+    display: none;
+}
+
+/* =========================================
+   4. KHUNG TRÒ CHUYỆN
+========================================= */
+
+.chat-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    background: #fff;
+}
+
+/* Thanh thông tin người đang trò chuyện */
+
+.chat-topbar {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 78px;
+    padding: 13px 24px;
+    background: #fff;
+    border-bottom: 1px solid #e8ebf3;
+}
+
+.chat-topbar .avatar {
+    width: 47px;
+    height: 47px;
+    flex-basis: 47px;
+    border-radius: 14px;
+}
+
+.chat-topbar h2 {
+    margin: 0;
+    color: #3c5184;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.chat-topbar p {
+    margin: 5px 0 0;
+    color: #8995a9;
+    font-size: 11px;
+}
+
+/* =========================================
+   5. LỊCH SỬ TIN NHẮN
+========================================= */
+
+.chat-messages {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 17px;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 25px 30px;
+    background:
+        radial-gradient(
+            circle at 8% 10%,
+            rgba(220, 233, 255, .45),
+            transparent 34%
+        ),
+        radial-gradient(
+            circle at 92% 90%,
+            rgba(237, 226, 255, .38),
+            transparent 35%
+        ),
+        #f8faff;
+}
+
+/* Một dòng tin nhắn */
+
+.chat-messages .message-row {
+    display: flex;
+    align-items: flex-start;
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+}
+
+.chat-messages .message-row.sent {
+    justify-content: flex-end;
+}
+
+.chat-messages .message-row.received {
+    justify-content: flex-start;
+}
+
+/* Bong bóng */
+
+.chat-messages .message-bubble {
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    width: fit-content;
+    min-width: 45px;
+    max-width: min(76%, 540px);
+    padding: 12px 16px 9px;
+    overflow-wrap: anywhere;
+    border-radius: 17px;
+    box-shadow: 0 4px 13px rgba(66, 84, 130, .07);
+}
+
+/* Nội dung */
+
+.message-content {
+    display: block;
+    color: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+/* Tin gửi */
+
+.sent .message-bubble {
+    color: #fff;
+    background: linear-gradient(135deg, #819cdb, #8e85ce);
+    border: 1px solid rgba(255, 255, 255, .35);
+    border-bottom-right-radius: 5px;
+    box-shadow: 0 5px 15px rgba(113, 132, 193, .17);
+}
+
+/* Tin nhận */
+
+.received .message-bubble {
+    color: #465472;
+    background: #fff;
+    border: 1px solid #e4e9f2;
+    border-bottom-left-radius: 5px;
+}
+
+/* Thời gian */
+
+.message-time {
+    align-self: flex-end;
+    display: block;
+    margin-top: 6px;
+    font-size: 9px;
+    line-height: 1.3;
+    opacity: .78;
+    white-space: nowrap;
+}
+
+.sent .message-time {
+    color: rgba(255, 255, 255, .9);
+}
+
+.received .message-time {
+    color: #929bb0;
+}
+
+/* =========================================
+   6. KHU VỰC SOẠN TIN NHẮN
+========================================= */
+
+.chat-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    padding: 16px 21px;
+    background: #fff;
+    border-top: 1px solid #e8ebf3;
+}
+
+.chat-form textarea {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    max-height: 115px;
+    padding: 13px 16px;
+    resize: none;
+    color: #465472;
+    background: #f8faff;
+    border: 1px solid #dfe6f2;
+    border-radius: 13px;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1.6;
+    transition: .2s;
+}
+
+.chat-form textarea::placeholder {
+    color: #9ca6b9;
+}
+
+.chat-form textarea:focus {
+    background: #fff;
+    border-color: #91aee4;
+    box-shadow: 0 0 0 4px rgba(117, 157, 225, .11);
+}
+
+.chat-send {
+    flex: 0 0 auto;
+    min-width: 85px;
+    height: 48px;
+    padding: 0 18px;
+    color: #fff;
+    background: linear-gradient(135deg, #648fdf, #8178d8);
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 5px 13px rgba(104, 126, 213, .2);
+    transition: .2s ease;
+}
+
+.chat-send:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+    box-shadow: 0 8px 17px rgba(104, 126, 213, .25);
+}
+
+.chat-send:active {
+    transform: translateY(0);
+}
+
+/* =========================================
+   7. TRẠNG THÁI TRỐNG
+========================================= */
+
+.empty-chat {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    padding: 35px;
+    text-align: center;
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(226, 233, 255, .65),
+            transparent 65%
+        ),
+        #fafbff;
+}
+
+.empty-chat h3 {
+    margin: 0 0 10px;
+    color: #4b5f8c;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.empty-chat p {
+    max-width: 330px;
+    margin: 0;
+    color: #8995ac;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   8. RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+    .chat-container {
+        grid-template-columns: 285px minmax(0, 1fr);
+    }
+
+    .chat-messages {
+        padding: 22px 18px;
+    }
+
+    .chat-messages .message-bubble {
+        max-width: 84%;
+    }
+}
+
+@media (max-width: 700px) {
+    .chat-page {
+        margin: 25px auto 45px;
+        padding: 0 12px;
+    }
+
+    .chat-heading {
+        padding: 24px 16px;
+        border-radius: 19px;
+    }
+
+    .chat-heading h1 {
+        font-size: 25px;
+    }
+
+    .chat-container {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        min-height: 0;
+        border-radius: 19px;
+    }
+
+    .chat-sidebar {
+        min-height: 0;
+        max-height: 340px;
+        border-right: none;
+        border-bottom: 1px solid #e5e9f2;
+    }
+
+    .conversation-list {
+        flex: 0 1 auto;
+        max-height: 220px;
+    }
+
+    .chat-main {
+        height: 590px;
+        min-height: 590px;
+    }
+
+    .chat-messages {
+        min-height: 0;
+        padding: 18px 13px;
+        gap: 14px;
+    }
+
+    .chat-messages .message-bubble {
+        max-width: 88%;
+        padding: 11px 13px 8px;
+    }
+
+    .chat-topbar {
+        padding: 13px 16px;
+    }
+
+    .chat-form {
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .chat-form textarea {
+        min-height: 46px;
+        padding: 11px;
+        font-size: 11px;
+    }
+
+    .chat-send {
+        min-width: 66px;
+        height: 46px;
+        padding: 0 12px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 380px) {
+    .chat-heading h1 {
+        font-size: 22px;
+    }
+
+    .member-action {
+        padding: 6px 8px;
+        font-size: 9px;
+    }
+
+    .chat-messages .message-bubble {
+        max-width: 92%;
+    }
+}
+</style>
+
+<div class="chat-page">
+
+    <!-- TIÊU ĐỀ -->
+    <header class="chat-heading">
+        <h1>Tin nhắn</h1>
+        <p>Không gian trao đổi và kết nối riêng tư giữa các thành viên EduForum.</p>
+    </header>
+
+    <div class="chat-container">
+
+        <!-- DANH SÁCH NGƯỜI TRÒ CHUYỆN -->
+        <aside class="chat-sidebar">
+
+            <div class="sidebar-header">
+                <h2>Cuộc trò chuyện</h2>
+                <p>Danh sách thành viên trên diễn đàn</p>
+
+                <input
+                    type="text"
+                    id="memberSearch"
+                    class="member-search"
+                    placeholder="Tìm kiếm thành viên..."
+                    autocomplete="off"
+                >
+            </div>
+
+            <div class="conversation-list">
+
+                <!-- NHỮNG NGƯỜI ĐÃ TRÒ CHUYỆN -->
+                <div class="sidebar-section-title">
+                    Tin nhắn gần đây
+                </div>
+
+                {% if danh_sach_nguoi_tro_chuyen %}
+
+                    {% for nguoi in danh_sach_nguoi_tro_chuyen %}
+
+                        <a
+                            class="conversation-item searchable-member
+                            {% if nguoi.tai_khoan_id == nguoi_kia_id %}active{% endif %}"
+                            data-search-name="{{ nguoi.ho_ten|lower }}"
+                            href="{{ url_for('main.nhan_tin', nguoi_kia_id=nguoi.tai_khoan_id) }}"
+                        >
+
+                            <div class="avatar">
+                                {{ nguoi.ho_ten[0]|upper if nguoi.ho_ten else '?' }}
+                            </div>
+
+                            <div class="conversation-info">
+                                <div class="conversation-name">
+                                    {{ nguoi.ho_ten }}
+                                </div>
+
+                                <div class="conversation-last">
+                                    {{ nguoi.tin_nhan_cuoi or 'Bắt đầu trò chuyện' }}
+                                </div>
+                            </div>
+
+                        </a>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="empty-conversations">
+                        Chưa có cuộc trò chuyện nào.
+                    </div>
+
+                {% endif %}
+
+                <!-- THÀNH VIÊN CHƯA TỪNG TRÒ CHUYỆN -->
+                <div class="sidebar-section-title">
+                    Bắt đầu cuộc trò chuyện
+                </div>
+
+                {% if danh_sach_thanh_vien_moi %}
+
+                    {% for thanh_vien in danh_sach_thanh_vien_moi %}
+
+                        <a
+                            class="new-member-item searchable-member"
+                            data-search-name="{{ thanh_vien.ho_ten|lower }}"
+                            href="{{ url_for('main.nhan_tin', nguoi_kia_id=thanh_vien.tai_khoan_id) }}"
+                        >
+
+                            <div class="avatar">
+                                {{ thanh_vien.ho_ten[0]|upper if thanh_vien.ho_ten else '?' }}
+                            </div>
+
+                            <div class="conversation-info">
+                                <div class="conversation-name">
+                                    {{ thanh_vien.ho_ten }}
+                                </div>
+
+                                <div class="conversation-last">
+                                    Thành viên EduForum
+                                </div>
+                            </div>
+
+                            <span class="member-action">
+                                Nhắn tin
+                            </span>
+
+                        </a>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="empty-conversations">
+                        Không còn thành viên mới.
+                    </div>
+
+                {% endif %}
+
+                <div class="no-search-result" id="noSearchResult">
+                    Không tìm thấy thành viên phù hợp.
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- KHUNG NỘI DUNG TIN NHẮN -->
+        <section class="chat-main">
+
+            {% if nguoi_dang_tro_chuyen %}
+
+                <!-- THÔNG TIN NGƯỜI ĐANG TRÒ CHUYỆN -->
+                <div class="chat-topbar">
+
+                    <div class="avatar">
+                        {{ nguoi_dang_tro_chuyen.ho_ten[0]|upper
+                           if nguoi_dang_tro_chuyen.ho_ten else '?' }}
+                    </div>
+
+                    <div>
+                        <h2>{{ nguoi_dang_tro_chuyen.ho_ten }}</h2>
+                        <p>Thành viên EduForum</p>
+                    </div>
+
+                </div>
+
+                <!-- LỊCH SỬ TIN NHẮN -->
+                <div class="chat-messages" id="chatMessages">
+
+                    {% if lich_su_tin_nhan %}
+
+                        {% for tin_nhan in lich_su_tin_nhan %}
+
+                            <div class="message-row
+                                {% if tin_nhan.nguoi_gui_id == tai_khoan_id %}
+                                    sent
+                                {% else %}
+                                    received
+                                {% endif %}">
+
+                                <div class="message-bubble">
+
+                                    <div class="message-content">{{ tin_nhan.noi_dung }}</div>
+
+                                    <span class="message-time">
+                                        {{ tin_nhan.thoi_gian_gui.strftime('%H:%M') }}
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <div class="empty-chat">
+                            <h3>Bắt đầu cuộc trò chuyện</h3>
+                            <p>Chưa có tin nhắn nào. Hãy gửi lời chào đầu tiên để kết nối với thành viên này.</p>
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- FORM GỬI TIN NHẮN -->
+                <form
+                    class="chat-form"
+                    method="POST"
+                    action="{{ url_for('main.gui_tin_nhan') }}"
+                >
+
+                    <input
+                        type="hidden"
+                        name="nguoi_nhan_id"
+                        value="{{ nguoi_kia_id }}"
+                    >
+
+                    <textarea
+                        name="noi_dung"
+                        placeholder="Nhập tin nhắn của bạn..."
+                        maxlength="5000"
+                        required
+                    ></textarea>
+
+                    <button type="submit" class="chat-send">
+                        Gửi
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <div class="empty-chat">
+                    <h3>Chào mừng đến với Tin nhắn</h3>
+                    <p>Chọn một thành viên ở danh sách bên trái để bắt đầu trò chuyện và trao đổi trên EduForum.</p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Tự động cuộn đến tin nhắn mới nhất
+    const khungTinNhan = document.getElementById("chatMessages");
+
+    if (khungTinNhan) {
+        khungTinNhan.scrollTop = khungTinNhan.scrollHeight;
+    }
+
+    // Tìm kiếm thành viên
+    const oTimKiem = document.getElementById("memberSearch");
+
+    const danhSachThanhVien = document.querySelectorAll(
+        ".searchable-member"
+    );
+
+    const thongBaoKhongTimThay = document.getElementById(
+        "noSearchResult"
+    );
+
+    if (oTimKiem) {
+
+        oTimKiem.addEventListener("input", function () {
+
+            const tuKhoa = this.value
+                .trim()
+                .toLocaleLowerCase("vi");
+
+            let soKetQua = 0;
+
+            danhSachThanhVien.forEach(function (thanhVien) {
+
+                const ten = (
+                    thanhVien.dataset.searchName || ""
+                ).toLocaleLowerCase("vi");
+
+                const hienThi = ten.includes(tuKhoa);
+
+                thanhVien.style.display = hienThi ? "flex" : "none";
+
+                if (hienThi) {
+                    soKetQua++;
+                }
+
+            });
+
+            if (thongBaoKhongTimThay) {
+                thongBaoKhongTimThay.style.display =
+                    soKetQua === 0 ? "block" : "none";
+            }
+
+        });
+
+    }
+
+});
+</script>
+
+{% endblock %}

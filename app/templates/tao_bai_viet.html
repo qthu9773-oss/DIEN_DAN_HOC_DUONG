@@ -1,0 +1,440 @@
+
+{% extends "base.html" %}
+
+{% block title %}Tạo bài viết | EduForum{% endblock %}
+
+{% block content %}
+
+<style>
+    .create-post-page {
+        max-width: 920px;
+        margin: 45px auto 75px;
+        padding: 0 20px;
+        color: #35415f;
+    }
+
+    .create-post-header {
+        position: relative;
+        overflow: hidden;
+        padding: 36px 25px;
+        margin-bottom: 28px;
+        text-align: center;
+        border-radius: 25px;
+        background: linear-gradient(120deg, #dceeff, #eae5ff 55%, #fce8f2);
+        border: 1px solid #dce3f5;
+        box-shadow: 0 10px 28px rgba(103, 125, 190, .12);
+    }
+
+    .create-post-header::before,
+    .create-post-header::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .3);
+        pointer-events: none;
+    }
+
+    .create-post-header::before {
+        width: 190px;
+        height: 190px;
+        top: -105px;
+        right: -40px;
+    }
+
+    .create-post-header::after {
+        width: 130px;
+        height: 130px;
+        bottom: -85px;
+        left: 35px;
+    }
+
+    .create-post-label {
+        position: relative;
+        display: inline-block;
+        padding: 7px 15px;
+        margin-bottom: 13px;
+        border: 1px solid rgba(255,255,255,.8);
+        border-radius: 30px;
+        background: rgba(255,255,255,.65);
+        color: #687db4;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+    }
+
+    .create-post-header h1 {
+        position: relative;
+        margin: 0 0 10px;
+        color: #354b82;
+        font-size: 31px;
+        font-weight: 850;
+        letter-spacing: -.5px;
+    }
+
+    .create-post-header p {
+        position: relative;
+        margin: 0;
+        color: #65718e;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .create-post-header::selection {
+        background: #dce5ff;
+    }
+
+    /* KHUNG SOẠN THẢO */
+    .create-post-card {
+        padding: 32px;
+        border: 1px solid #e3e9f3;
+        border-radius: 24px;
+        background: #fff;
+        box-shadow: 0 10px 30px rgba(39, 56, 99, .07);
+    }
+
+    .editor-heading {
+        padding-bottom: 21px;
+        margin-bottom: 25px;
+        border-bottom: 1px solid #edf0f6;
+    }
+
+    .editor-heading h2 {
+        margin: 0 0 7px;
+        color: #405581;
+        font-size: 21px;
+        font-weight: 800;
+    }
+
+    .editor-heading p {
+        margin: 0;
+        color: #8993a8;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .post-form {
+        display: flex;
+        flex-direction: column;
+        gap: 23px;
+    }
+
+    .post-form .form-group {
+        width: 100%;
+    }
+
+    .post-form label {
+        display: block;
+        margin-bottom: 10px;
+        color: #455472;
+        font-size: 14px;
+        font-weight: 750;
+    }
+
+    .post-form input,
+    .post-form select,
+    .post-form textarea {
+        display: block;
+        width: 100%;
+        padding: 14px 16px;
+        border: 1.5px solid #e0e6f0;
+        border-radius: 13px;
+        outline: none;
+        background: #fbfcff;
+        color: #35415f;
+        font-family: inherit;
+        font-size: 14px;
+        transition: .2s ease;
+        box-sizing: border-box;
+    }
+
+    .post-form input::placeholder,
+    .post-form textarea::placeholder {
+        color: #a4aec0;
+    }
+
+    .post-form input:focus,
+    .post-form select:focus,
+    .post-form textarea:focus {
+        border-color: #969ce5;
+        background: #fff;
+        box-shadow: 0 0 0 4px rgba(139, 139, 224, .12);
+    }
+
+    .post-form select {
+        cursor: pointer;
+    }
+
+    .post-form textarea {
+        min-height: 300px;
+        resize: vertical;
+        line-height: 1.85;
+        padding: 18px;
+    }
+
+    .field-hint {
+        margin-top: 8px;
+        color: #98a1b4;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .content-label {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .content-label span {
+        color: #9aa4b7;
+        font-size: 11px;
+        font-weight: 500;
+    }
+
+    /* KHU VỰC NÚT */
+    .post-form-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 13px;
+        flex-wrap: wrap;
+        padding-top: 22px;
+        margin-top: 3px;
+        border-top: 1px solid #edf0f6;
+    }
+
+    .post-form-note {
+        margin: 0;
+        color: #8993a8;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .post-action-buttons {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .post-btn {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 45px;
+        padding: 12px 22px;
+        border: none;
+        border-radius: 12px;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 800;
+        text-decoration: none;
+        cursor: pointer;
+        transition: .2s ease;
+    }
+
+    .post-btn:hover {
+        transform: translateY(-2px);
+    }
+
+    .post-btn-primary {
+        color: #fff;
+        background: linear-gradient(135deg, #668be0, #8b78d8);
+        box-shadow: 0 6px 15px rgba(105, 126, 208, .23);
+    }
+
+    .post-btn-primary:hover {
+        box-shadow: 0 9px 19px rgba(105, 126, 208, .3);
+    }
+
+    .post-btn-secondary {
+        color: #68748e;
+        background: #f0f2f8;
+        border: 1px solid #e4e8f0;
+    }
+
+    .post-btn-secondary:hover {
+        background: #e7eaf3;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 650px) {
+        .create-post-page {
+            margin-top: 25px;
+            padding: 0 13px;
+        }
+
+        .create-post-header {
+            padding: 28px 17px;
+            border-radius: 20px;
+        }
+
+        .create-post-header h1 {
+            font-size: 25px;
+        }
+
+        .create-post-card {
+            padding: 22px 16px;
+            border-radius: 19px;
+        }
+
+        .editor-heading h2 {
+            font-size: 19px;
+        }
+
+        .post-form textarea {
+            min-height: 240px;
+        }
+
+        .post-form-actions {
+            align-items: stretch;
+            flex-direction: column;
+        }
+
+        .post-action-buttons {
+            width: 100%;
+            flex-direction: column;
+        }
+
+        .post-btn {
+            width: 100%;
+        }
+
+        .post-form-note {
+            text-align: center;
+        }
+    }
+</style>
+
+<section class="create-post-page">
+
+    <!-- TIÊU ĐỀ -->
+    <header class="create-post-header">
+        <span class="create-post-label">GÓC CHIA SẺ</span>
+
+        <h1>Tạo bài viết mới</h1>
+
+        <p>
+            Chia sẻ kiến thức, bày tỏ suy nghĩ và kết nối
+            với cộng đồng học sinh THPT.
+        </p>
+    </header>
+
+    <!-- KHUNG SOẠN THẢO -->
+    <div class="create-post-card">
+
+        <div class="editor-heading">
+            <h2>Bắt đầu câu chuyện của bạn</h2>
+            <p>
+                Hãy viết những điều bạn muốn chia sẻ.
+                Một bài viết hay có thể mang lại giá trị cho nhiều người.
+            </p>
+        </div>
+
+        <form
+            method="POST"
+            action="{{ url_for('main.tao_bai_viet') }}"
+            class="post-form"
+        >
+
+            <!-- TIÊU ĐỀ -->
+            <div class="form-group">
+                <label for="tieu_de">
+                    Tiêu đề bài viết
+                </label>
+
+                <input
+                    type="text"
+                    id="tieu_de"
+                    name="tieu_de"
+                    maxlength="200"
+                    placeholder="Nhập tiêu đề bài viết..."
+                    value="{{ request.form.get('tieu_de', '') }}"
+                    required
+                >
+
+                <div class="field-hint">
+                    Hãy chọn một tiêu đề ngắn gọn, rõ ràng và thu hút người đọc.
+                </div>
+            </div>
+
+            <!-- CHUYÊN MỤC -->
+            <div class="form-group">
+                <label for="chuyen_muc_id">
+                    Chuyên mục
+                </label>
+
+                <select
+                    id="chuyen_muc_id"
+                    name="chuyen_muc_id"
+                    required
+                >
+                    <option value="">-- Chọn chuyên mục phù hợp --</option>
+
+                    {% for chuyen_muc in danh_sach_chuyen_muc %}
+                    <option
+                        value="{{ chuyen_muc[0] }}"
+                        {% if request.form.get('chuyen_muc_id') == chuyen_muc[0] | string %}selected{% endif %}
+                    >
+                        {{ chuyen_muc[1] }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+
+                <div class="field-hint">
+                    Chọn chuyên mục phù hợp để bài viết dễ dàng tiếp cận đúng người đọc.
+                </div>
+            </div>
+
+            <!-- NỘI DUNG -->
+            <div class="form-group">
+                <label for="noi_dung" class="content-label">
+                    Nội dung bài viết
+                    <span>Hãy chia sẻ điều bạn biết</span>
+                </label>
+
+                <textarea
+                    id="noi_dung"
+                    name="noi_dung"
+                    rows="10"
+                    placeholder="Bắt đầu viết nội dung bài viết của bạn tại đây..."
+                    required
+                >{{ request.form.get('noi_dung', '') }}</textarea>
+
+                <div class="field-hint">
+                    Trình bày nội dung rõ ràng, lịch sự và tôn trọng cộng đồng.
+                </div>
+            </div>
+
+            <!-- NÚT THAO TÁC -->
+            <div class="post-form-actions">
+
+                <p class="post-form-note">
+                    Nội dung bài viết sẽ được chia sẻ trên diễn đàn EduForum.
+                </p>
+
+                <div class="post-action-buttons">
+                    <a
+                        href="{{ url_for('main.trang_chu') }}"
+                        class="post-btn post-btn-secondary"
+                    >
+                        Hủy
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="post-btn post-btn-primary"
+                    >
+                        Đăng bài viết
+                    </button>
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

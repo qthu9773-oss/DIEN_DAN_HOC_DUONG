@@ -1,0 +1,1123 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ bai_viet[1] }} | EduForum{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* =========================================
+   CHI TIẾT BÀI VIẾT - PREMIUM LAVENDER
+========================================= */
+
+.detail-page {
+    max-width: 1000px;
+    margin: 42px auto 75px;
+    padding: 0 22px;
+    color: #443752;
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+/* =========================================
+   ĐIỀU HƯỚNG
+========================================= */
+
+.detail-breadcrumb {
+    margin-bottom: 22px;
+    color: #91849f;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.detail-breadcrumb a {
+    color: #8166ad;
+    text-decoration: none;
+    font-weight: 800;
+    transition: .2s;
+}
+
+.detail-breadcrumb a:hover {
+    color: #604587;
+}
+
+/* =========================================
+   KHUNG BÀI VIẾT
+========================================= */
+
+.detail-card,
+.comment-section {
+    background: #fff;
+    border: 1px solid #e5dcef;
+    border-radius: 25px;
+    box-shadow:
+        0 10px 30px rgba(91, 67, 126, .07),
+        0 2px 7px rgba(91, 67, 126, .035);
+}
+
+.detail-card {
+    position: relative;
+    overflow: hidden;
+    padding: 40px 43px 30px;
+}
+
+/* Đường màu trang trí phía trên */
+
+.detail-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(
+        90deg,
+        #a58bd2,
+        #8296d8,
+        #d5a8dc
+    );
+}
+
+/* =========================================
+   CHUYÊN MỤC
+========================================= */
+
+.detail-category {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 17px;
+    margin-bottom: 22px;
+    border: 1px solid #e2d6f3;
+    border-radius: 30px;
+    background: #f2edfb;
+    color: #76599e;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .3px;
+}
+
+/* =========================================
+   TIÊU ĐỀ BÀI VIẾT
+========================================= */
+
+.detail-title {
+    position: relative;
+    margin: 0 0 23px;
+    padding-left: 18px;
+    border-left: 5px solid #a58bd2;
+    color: #493761;
+    font-size: 30px;
+    font-weight: 900;
+    line-height: 1.55;
+    letter-spacing: -.5px;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   THÔNG TIN BÀI VIẾT
+========================================= */
+
+.detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 17px;
+    margin-bottom: 27px;
+    border: 1px solid #eee8f5;
+    border-radius: 15px;
+    background: #faf8fd;
+    color: #786b89;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.detail-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* =========================================
+   NỘI DUNG BÀI VIẾT
+========================================= */
+
+.detail-content {
+    min-height: 150px;
+    padding: 5px 3px 25px;
+    color: #443b50;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 2;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   CÁC NÚT CUỐI BÀI
+========================================= */
+
+.detail-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 22px;
+    padding-top: 23px;
+    border-top: 1px solid #eee8f5;
+}
+
+.btn-back,
+.btn-my-posts {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 13px;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: .25s ease;
+}
+
+.btn-back {
+    border: 1px solid #e5dcef;
+    background: #f7f4fb;
+    color: #715b8f;
+}
+
+.btn-back:hover {
+    background: #eee7f8;
+    color: #594275;
+    transform: translateY(-2px);
+}
+
+.btn-my-posts {
+    border: 1px solid #8f78bd;
+    background: linear-gradient(135deg, #9b83ca, #8293d1);
+    color: #fff;
+    box-shadow: 0 5px 13px rgba(125, 102, 171, .18);
+}
+
+.btn-my-posts:hover {
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(125, 102, 171, .25);
+}
+
+/* =========================================
+   KHU VỰC BÌNH LUẬN
+========================================= */
+
+.comment-section {
+    margin-top: 28px;
+    padding: 32px 35px;
+}
+
+/* Tiêu đề bình luận */
+
+.comment-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 27px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #eee8f5;
+    color: #51406c;
+    font-size: 22px;
+    font-weight: 900;
+}
+
+.comment-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 9px;
+    border-radius: 11px;
+    background: #eee8f8;
+    color: #795eaa;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+/* =========================================
+   AVATAR
+========================================= */
+
+.comment-avatar {
+    flex-shrink: 0;
+    width: 43px;
+    height: 43px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 900;
+    text-transform: uppercase;
+    box-shadow: 0 4px 10px rgba(90, 68, 127, .15);
+}
+
+.avatar-color-0 {
+    background: linear-gradient(135deg, #8da5df, #7285c6);
+}
+
+.avatar-color-1 {
+    background: linear-gradient(135deg, #d99bc5, #bd78aa);
+}
+
+.avatar-color-2 {
+    background: linear-gradient(135deg, #83bfae, #5b9f91);
+}
+
+.avatar-color-3 {
+    background: linear-gradient(135deg, #e7bd81, #d69a5e);
+}
+
+.avatar-color-4 {
+    background: linear-gradient(135deg, #b49bdc, #8f78c2);
+}
+
+.avatar-color-5 {
+    background: linear-gradient(135deg, #80b9d1, #5b9ab8);
+}
+
+/* =========================================
+   FORM BÌNH LUẬN
+========================================= */
+
+.comment-form {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 19px;
+    margin-bottom: 28px;
+    border: 1px solid #e9e0f2;
+    border-radius: 19px;
+    background: #faf8fd;
+}
+
+.comment-form-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.comment-form textarea,
+.reply-form textarea,
+.edit-comment-form textarea {
+    display: block;
+    width: 100%;
+    min-height: 85px;
+    padding: 14px 16px;
+    border: 1px solid #e1d8ec;
+    border-radius: 14px;
+    outline: none;
+    resize: vertical;
+    background: #fff;
+    color: #493e57;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.7;
+    box-sizing: border-box;
+    transition: .25s ease;
+}
+
+.comment-form textarea::placeholder,
+.reply-form textarea::placeholder {
+    color: #a397b1;
+}
+
+.comment-form textarea:focus,
+.reply-form textarea:focus,
+.edit-comment-form textarea:focus {
+    border-color: #a68dcf;
+    box-shadow: 0 0 0 4px rgba(166, 141, 207, .13);
+}
+
+.comment-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 11px;
+    padding: 11px 19px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #9b83ca, #8293d1);
+    color: #fff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(125, 102, 171, .15);
+    transition: .25s ease;
+}
+
+.comment-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 17px rgba(125, 102, 171, .23);
+}
+
+/* Thông báo đăng nhập */
+
+.comment-login-notice {
+    padding: 17px 19px;
+    margin-bottom: 25px;
+    border: 1px solid #e6dcef;
+    border-radius: 15px;
+    background: #f7f3fc;
+    color: #756587;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.comment-login-notice a {
+    color: #795ba9;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+/* =========================================
+   DANH SÁCH BÌNH LUẬN
+========================================= */
+
+.comment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+}
+
+.comment-item,
+.comment-node {
+    position: relative;
+    scroll-margin-top: 100px;
+}
+
+.comment-main-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.comment-bubble {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 17px;
+    border: 1px solid #eae3f2;
+    border-radius: 17px;
+    background: #faf9fc;
+    transition: .2s ease;
+}
+
+.comment-bubble:hover {
+    border-color: #d8c9eb;
+    background: #f8f5fc;
+}
+
+/* Tên người bình luận */
+
+.comment-author {
+    display: block;
+    margin-bottom: 7px;
+    color: #55416f;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+/* Nội dung bình luận */
+
+.comment-content {
+    color: #50465b;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Thời gian */
+
+.comment-time {
+    margin-top: 9px;
+    color: #9a8fa7;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* =========================================
+   NÚT TƯƠNG TÁC
+========================================= */
+
+.comment-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 17px;
+    margin: 9px 0 0 55px;
+}
+
+.comment-controls button,
+.comment-controls summary {
+    padding: 3px 0;
+    border: none;
+    background: none;
+    color: #88779c;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    list-style: none;
+    transition: .2s;
+}
+
+.comment-controls button:hover,
+.comment-controls summary:hover {
+    color: #7656a6;
+    text-decoration: underline;
+}
+
+.comment-controls .delete-button {
+    color: #cb6b7b;
+}
+
+.comment-controls .delete-button:hover {
+    color: #b33e57;
+}
+
+/* =========================================
+   BÌNH LUẬN NHIỀU CẤP
+========================================= */
+
+.comment-replies {
+    margin: 17px 0 0 55px;
+    padding: 5px 0 5px 18px;
+    border-left: 2px solid #dcd0ed;
+}
+
+.comment-replies > .comment-node {
+    margin-bottom: 18px;
+}
+
+.comment-replies > .comment-node:last-child {
+    margin-bottom: 0;
+}
+
+/* =========================================
+   FORM TRẢ LỜI
+========================================= */
+
+.reply-form {
+    display: none;
+    margin: 13px 0 16px 55px;
+    padding: 17px;
+    border: 1px solid #e4d9f0;
+    border-radius: 16px;
+    background: #faf8fd;
+    animation: replyAppear .2s ease;
+}
+
+.reply-form.is-open {
+    display: block;
+}
+
+.reply-form-title {
+    margin-bottom: 11px;
+    color: #705a8e;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.reply-form textarea {
+    min-height: 70px;
+}
+
+.reply-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 13px;
+    align-items: center;
+}
+
+.cancel-reply {
+    margin-top: 10px;
+    border: none;
+    background: none;
+    color: #8d819c;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cancel-reply:hover {
+    color: #57416f;
+}
+
+@keyframes replyAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   CHỈNH SỬA BÌNH LUẬN
+========================================= */
+
+.edit-comment-form {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.edit-comment-form textarea {
+    min-height: 75px;
+}
+
+/* =========================================
+   CHƯA CÓ BÌNH LUẬN
+========================================= */
+
+.empty-comments {
+    padding: 38px 20px;
+    border: 1px dashed #dcd0ed;
+    border-radius: 17px;
+    background: #faf8fd;
+    text-align: center;
+    color: #8d819c;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.empty-comments span {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 30px;
+}
+
+details > summary {
+    list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+    display: none;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+    .detail-page {
+        margin: 28px auto 50px;
+        padding: 0 13px;
+    }
+
+    .detail-card {
+        padding: 29px 21px 23px;
+        border-radius: 20px;
+    }
+
+    .detail-title {
+        font-size: 23px;
+        padding-left: 13px;
+    }
+
+    .detail-content {
+        font-size: 14px;
+        line-height: 1.85;
+    }
+
+    .detail-meta {
+        gap: 10px;
+        padding: 13px;
+    }
+
+    .detail-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-back,
+    .btn-my-posts {
+        justify-content: center;
+    }
+
+    .comment-section {
+        padding: 22px 16px;
+        border-radius: 20px;
+    }
+
+    .comment-heading {
+        font-size: 19px;
+    }
+
+    .comment-form {
+        gap: 9px;
+        padding: 13px;
+    }
+
+    .comment-avatar {
+        width: 37px;
+        height: 37px;
+        border-radius: 13px;
+        font-size: 14px;
+    }
+
+    .comment-bubble {
+        padding: 12px;
+    }
+
+    .comment-controls {
+        margin-left: 46px;
+    }
+
+    .comment-replies {
+        margin-left: 29px;
+        padding-left: 10px;
+    }
+
+    .reply-form {
+        margin-left: 37px;
+        padding: 12px;
+    }
+}
+
+</style>
+
+{# Macro hiển thị một bình luận và tất cả câu trả lời của nó #}
+{% macro hien_thi_binh_luan(bl, danh_sach, tai_khoan_hien_tai) %}
+
+    <div class="comment-node"
+         id="comment-{{ bl[0] }}">
+
+        <div class="comment-main-row">
+
+            {# Màu avatar được tính theo ID tài khoản, không theo vị trí #}
+            <div class="comment-avatar avatar-color-{{ bl[2] % 6 }}">
+                {{ bl[3][0] if bl[3] else 'B' }}
+            </div>
+
+            <div class="comment-bubble">
+
+                <span class="comment-author">
+                    {{ bl[3] }}
+                </span>
+
+                <div class="comment-content">{{ bl[5] }}</div>
+
+                <div class="comment-time">
+                    {% if bl[6] %}
+                        {{ bl[6].strftime('%d/%m/%Y lúc %H:%M')
+                           if bl[6].strftime is defined
+                           else bl[6] }}
+                    {% endif %}
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- NÚT TƯƠNG TÁC -->
+
+        <div class="comment-controls">
+
+            {% if tai_khoan_hien_tai
+                  and tai_khoan_hien_tai.get('vai_tro')
+                  in ['hoc_sinh', 'giao_vien'] %}
+
+                <button type="button"
+                        class="reply-toggle"
+                        data-target="reply-form-{{ bl[0] }}">
+                    ↩ Trả lời
+                </button>
+
+            {% endif %}
+
+            {% if tai_khoan_hien_tai
+                  and tai_khoan_hien_tai.get('tai_khoan_id') == bl[2] %}
+
+                <details>
+                    <summary>✏ Chỉnh sửa</summary>
+
+                    <form class="edit-comment-form"
+                          method="POST"
+                          action="{{ url_for('main.sua_binh_luan', binh_luan_id=bl[0]) }}">
+
+                        <textarea name="noi_dung"
+                                  maxlength="5000"
+                                  required>{{ bl[5] }}</textarea>
+
+                        <button type="submit" class="comment-submit">
+                            Lưu thay đổi
+                        </button>
+
+                    </form>
+                </details>
+
+                <form method="POST"
+                      action="{{ url_for('main.xoa_binh_luan', binh_luan_id=bl[0]) }}"
+                      onsubmit="return confirm('Bạn có chắc chắn muốn xóa bình luận này và tất cả câu trả lời bên dưới không?');">
+
+                    <button type="submit" class="delete-button">
+                        🗑 Xóa
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+        </div>
+
+        <!-- FORM TRẢ LỜI RIÊNG CHO TỪNG BÌNH LUẬN -->
+
+        {% if tai_khoan_hien_tai
+              and tai_khoan_hien_tai.get('vai_tro')
+              in ['hoc_sinh', 'giao_vien'] %}
+
+            <form class="reply-form scroll-after-submit"
+                  id="reply-form-{{ bl[0] }}"
+                  method="POST"
+                  action="{{ url_for('main.them_binh_luan', bai_viet_id=bl[1]) }}">
+
+                <input type="hidden"
+                       name="binh_luan_cha_id"
+                       value="{{ bl[0] }}">
+
+                <div class="reply-form-title">
+                    ↩ Trả lời {{ bl[3] }}
+                </div>
+
+                <textarea name="noi_dung"
+                          placeholder="Viết câu trả lời của bạn..."
+                          maxlength="5000"
+                          required></textarea>
+
+                <div class="reply-form-actions">
+
+                    <button type="button" class="cancel-reply">
+                        Hủy
+                    </button>
+
+                    <button type="submit" class="comment-submit">
+                        Gửi trả lời
+                    </button>
+
+                </div>
+
+            </form>
+
+        {% endif %}
+
+        <!-- HIỂN THỊ CÁC CÂU TRẢ LỜI CỦA BÌNH LUẬN NÀY -->
+
+        {% set co_tra_loi = namespace(value=false) %}
+
+        {% for item in danh_sach %}
+            {% if item[4] == bl[0] %}
+                {% set co_tra_loi.value = true %}
+            {% endif %}
+        {% endfor %}
+
+        {% if co_tra_loi.value %}
+
+            <div class="comment-replies">
+
+                {% for item in danh_sach %}
+
+                    {% if item[4] == bl[0] %}
+
+                        {{ hien_thi_binh_luan(
+                            item,
+                            danh_sach,
+                            tai_khoan_hien_tai
+                        ) }}
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+{% endmacro %}
+
+
+<div class="detail-page">
+
+    <div class="detail-breadcrumb">
+        <a href="{{ url_for('main.trang_chu') }}">Trang chủ</a>
+        <span> / </span>
+        <span>Chi tiết bài viết</span>
+    </div>
+
+    <!-- NỘI DUNG BÀI VIẾT -->
+
+    <article class="detail-card">
+
+        <div class="detail-category">
+            📚 {{ bai_viet[4] }}
+        </div>
+
+        <h1 class="detail-title">
+            {{ bai_viet[1] }}
+        </h1>
+
+        <div class="detail-meta">
+
+            <span>👤 {{ bai_viet[3] }}</span>
+
+            {% if bai_viet[5] %}
+                <span>
+                    📅
+                    {{ bai_viet[5].strftime('%d/%m/%Y %H:%M')
+                       if bai_viet[5].strftime is defined
+                       else bai_viet[5] }}
+                </span>
+            {% endif %}
+
+        </div>
+
+        <div class="detail-content">{{ bai_viet[2] }}</div>
+
+        <div class="detail-actions">
+
+            <a href="{{ url_for('main.trang_chu') }}#bai-viet"
+               class="btn-back">
+                ← Quay lại diễn đàn
+            </a>
+
+            {% if session.get('tai_khoan')
+                  and session.get('tai_khoan').get('vai_tro')
+                  in ['hoc_sinh', 'giao_vien'] %}
+
+                <a href="{{ url_for('main.bai_viet_cua_toi') }}"
+                   class="btn-my-posts">
+                    📝 Bài viết của tôi
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </article>
+
+    <!-- KHU VỰC BÌNH LUẬN -->
+
+    <section class="comment-section" id="comment-section">
+
+        <h2 class="comment-heading">
+            💬 Bình luận
+            <span class="comment-count">
+                {{ danh_sach_binh_luan|length if danh_sach_binh_luan else 0 }}
+            </span>
+        </h2>
+
+        <!-- FORM BÌNH LUẬN MỚI -->
+
+        {% if session.get('tai_khoan')
+              and session.get('tai_khoan').get('vai_tro')
+              in ['hoc_sinh', 'giao_vien'] %}
+
+            <form class="comment-form scroll-after-submit"
+                  method="POST"
+                  action="{{ url_for('main.them_binh_luan', bai_viet_id=bai_viet[0]) }}">
+
+                <div class="comment-avatar avatar-color-{{ session.get('tai_khoan').get('tai_khoan_id') % 6 }}">
+                    {{ session.get('tai_khoan').get('ho_ten', 'B')[0] }}
+                </div>
+
+                <div class="comment-form-body">
+
+                    <textarea name="noi_dung"
+                              placeholder="Bạn đang nghĩ gì về bài viết này?"
+                              maxlength="5000"
+                              required></textarea>
+
+                    <button type="submit" class="comment-submit">
+                        💬 Đăng bình luận
+                    </button>
+
+                </div>
+
+            </form>
+
+        {% else %}
+
+            <div class="comment-login-notice">
+                🔒 Bạn cần
+                <a href="{{ url_for('main.dang_nhap') }}">đăng nhập</a>
+                bằng tài khoản học sinh hoặc giáo viên để bình luận và trả lời.
+            </div>
+
+        {% endif %}
+
+        <!-- DANH SÁCH BÌNH LUẬN -->
+
+        <div class="comment-list" id="comment-list">
+
+            {% if danh_sach_binh_luan %}
+
+                {% for bl in danh_sach_binh_luan %}
+
+                    {% if bl[4] is none %}
+
+                        {{ hien_thi_binh_luan(
+                            bl,
+                            danh_sach_binh_luan,
+                            session.get('tai_khoan')
+                        ) }}
+
+                    {% endif %}
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="empty-comments">
+                    <span>💬</span>
+                    Chưa có bình luận nào. Hãy là người đầu tiên chia sẻ ý kiến nhé!
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Mở ô trả lời ngay bên dưới bình luận được chọn
+    document.querySelectorAll(".reply-toggle").forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const targetId = button.dataset.target;
+            const form = document.getElementById(targetId);
+
+            if (!form) return;
+
+            const isOpening = !form.classList.contains("is-open");
+
+            // Đóng các ô trả lời khác
+            document.querySelectorAll(".reply-form").forEach(function (item) {
+                item.classList.remove("is-open");
+            });
+
+            if (isOpening) {
+
+                form.classList.add("is-open");
+
+                setTimeout(function () {
+
+                    const textarea = form.querySelector("textarea");
+
+                    if (textarea) {
+                        textarea.focus();
+
+                        form.scrollIntoView({
+                            behavior: "smooth",
+                            block: "nearest"
+                        });
+                    }
+
+                }, 100);
+
+            }
+
+        });
+
+    });
+
+
+    // Nút Hủy trả lời
+    document.querySelectorAll(".cancel-reply").forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const form = button.closest(".reply-form");
+
+            if (form) {
+
+                form.classList.remove("is-open");
+
+                const textarea = form.querySelector("textarea");
+
+                if (textarea) {
+                    textarea.value = "";
+                }
+
+            }
+
+        });
+
+    });
+
+
+    // Đánh dấu để cuộn sau khi gửi biểu mẫu
+    document.querySelectorAll(".scroll-after-submit").forEach(function (form) {
+
+        form.addEventListener("submit", function () {
+
+            sessionStorage.setItem(
+                "eduforum_scroll_to_latest_comment",
+                "1"
+            );
+
+        });
+
+    });
+
+
+    // Sau khi tải lại trang, tìm bình luận mới nhất
+    if (
+        sessionStorage.getItem("eduforum_scroll_to_latest_comment") === "1"
+    ) {
+
+        sessionStorage.removeItem("eduforum_scroll_to_latest_comment");
+
+        setTimeout(function () {
+
+            const comments = document.querySelectorAll(".comment-node");
+
+            let target = null;
+
+            if (comments.length > 0) {
+                target = comments[comments.length - 1];
+            } else {
+                target = document.getElementById("comment-section");
+            }
+
+            if (target) {
+
+                target.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+            }
+
+        }, 250);
+
+    }
+
+});
+</script>
+
+{% endblock %}

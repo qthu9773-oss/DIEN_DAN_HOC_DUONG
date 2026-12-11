@@ -1,0 +1,670 @@
+
+{% extends "base.html" %}
+
+{% block title %}Quản lý từ khóa vi phạm | EduForum{% endblock %}
+
+{% block content %}
+
+<style>
+/* ==============================
+   TỔNG THỂ
+============================== */
+.keyword-page {
+    max-width: 1120px;
+    margin: 42px auto 70px;
+    padding: 0 22px;
+    color: #34415f;
+}
+
+.keyword-page * {
+    box-sizing: border-box;
+}
+
+/* ==============================
+   TIÊU ĐỀ
+============================== */
+.keyword-header {
+    padding: 34px 25px;
+    margin-bottom: 28px;
+    text-align: center;
+    background: linear-gradient(135deg, #dceeff, #e9e4ff 55%, #fce5f1);
+    border: 1px solid #d9def3;
+    border-radius: 25px;
+    box-shadow: 0 9px 25px rgba(103, 125, 190, .13);
+}
+
+.keyword-header h1 {
+    margin: 0 0 12px;
+    color: #344b83;
+    font-size: 31px;
+    font-weight: 850;
+    letter-spacing: -.5px;
+}
+
+.keyword-header h1::after {
+    content: "";
+    display: block;
+    width: 75px;
+    height: 4px;
+    margin: 13px auto 0;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #6d9de8, #a78be8, #e6a6c8);
+}
+
+.keyword-header p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #596786;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* ==============================
+   THÔNG BÁO
+============================== */
+.keyword-flash {
+    padding: 13px 17px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.keyword-flash-success {
+    color: #287653;
+    background: #e1f5eb;
+    border: 1px solid #c6ead8;
+}
+
+.keyword-flash-error {
+    color: #a83e54;
+    background: #ffe8ec;
+    border: 1px solid #f5d0d9;
+}
+
+/* ==============================
+   THẺ NỘI DUNG
+============================== */
+.keyword-card {
+    padding: 27px;
+    margin-bottom: 25px;
+    background: #fff;
+    border: 1px solid #e5eaf5;
+    border-radius: 22px;
+    box-shadow: 0 8px 25px rgba(67, 91, 145, .08);
+}
+
+.keyword-card-heading {
+    margin-bottom: 20px;
+}
+
+.keyword-card-heading h2 {
+    margin: 0 0 7px;
+    color: #3c5184;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.keyword-card-heading p {
+    margin: 0;
+    color: #8791a8;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ==============================
+   Ô NHẬP LIỆU
+============================== */
+.keyword-add-form {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.keyword-input {
+    flex: 1;
+    min-width: 220px;
+    height: 47px;
+    padding: 0 16px;
+    color: #394966;
+    background: #f8faff;
+    border: 1px solid #dce4f2;
+    border-radius: 12px;
+    outline: none;
+    font-size: 14px;
+    transition: .25s;
+}
+
+.keyword-input:focus,
+.keyword-edit-input:focus {
+    background: #fff;
+    border-color: #86a9e8;
+    box-shadow: 0 0 0 4px rgba(117, 157, 225, .13);
+}
+
+.keyword-input::placeholder {
+    color: #a5aec0;
+}
+
+/* ==============================
+   NÚT THAO TÁC
+============================== */
+.keyword-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 9px 16px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: .22s ease;
+}
+
+.keyword-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.04);
+}
+
+.keyword-btn-add,
+.keyword-btn-save {
+    color: #fff;
+    background: linear-gradient(135deg, #648fdf, #8178d8);
+    box-shadow: 0 5px 13px rgba(104, 126, 213, .2);
+}
+
+.keyword-btn-add {
+    min-height: 47px;
+    padding: 0 23px;
+}
+
+.keyword-btn-edit {
+    color: #805d1b;
+    background: #fff0c9;
+    border-color: #f5dfaa;
+}
+
+.keyword-btn-toggle {
+    color: #426d9d;
+    background: #e2f1ff;
+    border-color: #cfe4f8;
+}
+
+.keyword-btn-delete {
+    color: #b64e62;
+    background: #ffe8ed;
+    border-color: #f8d2dc;
+}
+
+.keyword-btn-cancel {
+    color: #59647b;
+    background: #edf0f6;
+    border-color: #dfe4ed;
+}
+
+/* ==============================
+   BẢNG TỪ KHÓA
+============================== */
+.keyword-table-wrapper {
+    overflow-x: auto;
+    border: 1px solid #e7ebf4;
+    border-radius: 15px;
+}
+
+.keyword-table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 14px;
+}
+
+.keyword-table th {
+    padding: 15px;
+    color: #52658f;
+    background: #edf3ff;
+    border-bottom: 1px solid #dfe7f5;
+    font-size: 12px;
+    font-weight: 800;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.keyword-table th:first-child {
+    border-top-left-radius: 14px;
+}
+
+.keyword-table th:last-child {
+    border-top-right-radius: 14px;
+}
+
+.keyword-table td {
+    padding: 15px;
+    color: #59657d;
+    border-bottom: 1px solid #edf0f6;
+    vertical-align: middle;
+}
+
+.keyword-table tbody tr {
+    transition: background .2s ease;
+}
+
+.keyword-table tbody tr:hover {
+    background: #f8faff;
+}
+
+.keyword-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.keyword-id {
+    color: #8a96ae !important;
+    font-weight: 700;
+}
+
+.keyword-name {
+    color: #3d4e76 !important;
+    font-weight: 750;
+}
+
+.keyword-creator {
+    color: #74819b !important;
+    font-size: 13px;
+}
+
+/* TRẠNG THÁI */
+.keyword-status {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.keyword-status.active {
+    color: #328269;
+    background: #e0f5ed;
+    border: 1px solid #c7eadc;
+}
+
+.keyword-status.inactive {
+    color: #727b8e;
+    background: #edf0f5;
+    border: 1px solid #dfe3eb;
+}
+
+/* CÁC NÚT TRONG BẢNG */
+.keyword-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.keyword-actions form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.keyword-empty {
+    padding: 42px 20px;
+    color: #8994aa;
+    text-align: center;
+    background: #fafbff;
+    border-radius: 14px;
+    font-size: 14px;
+}
+
+/* ==============================
+   FORM CHỈNH SỬA
+============================== */
+.keyword-edit-card {
+    display: none;
+    padding: 27px;
+    margin-top: 25px;
+    background: linear-gradient(135deg, #fff8e9, #fff0f3);
+    border: 1px solid #f4dfc2;
+    border-radius: 22px;
+    box-shadow: 0 8px 22px rgba(175, 137, 102, .09);
+    scroll-margin-top: 30px;
+}
+
+.keyword-edit-card h2 {
+    margin: 0 0 8px;
+    color: #87633f;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.keyword-edit-card p {
+    margin: 0 0 20px;
+    color: #9b866e;
+    font-size: 13px;
+}
+
+.keyword-edit-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #76634d;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.keyword-edit-input {
+    width: 100%;
+    height: 47px;
+    padding: 0 15px;
+    margin-bottom: 17px;
+    color: #514b43;
+    background: #fff;
+    border: 1px solid #e9d9c4;
+    border-radius: 11px;
+    outline: none;
+    font-size: 14px;
+    transition: .25s;
+}
+
+.keyword-edit-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+@media (max-width: 650px) {
+    .keyword-page {
+        margin-top: 25px;
+        padding: 0 14px;
+    }
+
+    .keyword-header {
+        padding: 25px 17px;
+        border-radius: 20px;
+    }
+
+    .keyword-header h1 {
+        font-size: 25px;
+    }
+
+    .keyword-card,
+    .keyword-edit-card {
+        padding: 20px 16px;
+        border-radius: 18px;
+    }
+
+    .keyword-add-form {
+        flex-direction: column;
+    }
+
+    .keyword-input,
+    .keyword-btn-add {
+        width: 100%;
+    }
+}
+</style>
+
+<div class="keyword-page">
+
+    <!-- TIÊU ĐỀ -->
+    <header class="keyword-header">
+        <h1>Quản lý từ khóa vi phạm</h1>
+        <p>
+            Theo dõi và kiểm soát các từ khóa được sử dụng để kiểm tra
+            nội dung bài viết và bình luận trên diễn đàn.
+        </p>
+    </header>
+
+    <!-- THÔNG BÁO -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                {% if category == 'success' %}
+                    <div class="keyword-flash keyword-flash-success">
+                        {{ message }}
+                    </div>
+                {% else %}
+                    <div class="keyword-flash keyword-flash-error">
+                        {{ message }}
+                    </div>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- THÊM TỪ KHÓA -->
+    <section class="keyword-card">
+
+        <div class="keyword-card-heading">
+            <h2>Thêm từ khóa mới</h2>
+            <p>Nhập từ khóa cần theo dõi để bổ sung vào danh sách kiểm soát.</p>
+        </div>
+
+        <form method="POST"
+              action="{{ url_for('main.them_tu_khoa') }}"
+              class="keyword-add-form">
+
+            <input
+                type="text"
+                name="tu_khoa"
+                class="keyword-input"
+                placeholder="Nhập từ khóa cần thêm..."
+                required
+                maxlength="255"
+            >
+
+            <button type="submit" class="keyword-btn keyword-btn-add">
+                + Thêm từ khóa
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- DANH SÁCH TỪ KHÓA -->
+    <section class="keyword-card">
+
+        <div class="keyword-card-heading">
+            <h2>Danh sách từ khóa</h2>
+            <p>Quản lý trạng thái và thực hiện các thao tác đối với từng từ khóa.</p>
+        </div>
+
+        {% if danh_sach %}
+
+            <div class="keyword-table-wrapper">
+                <table class="keyword-table">
+
+                    <thead>
+                        <tr>
+                            <th style="width: 65px;">ID</th>
+                            <th>Từ khóa</th>
+                            <th style="text-align: center;">Trạng thái</th>
+                            <th style="text-align: center;">Người tạo</th>
+                            <th style="text-align: center;">Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for tu_khoa in danh_sach %}
+                            <tr>
+
+                                <td class="keyword-id">
+                                    #{{ tu_khoa[0] }}
+                                </td>
+
+                                <td class="keyword-name">
+                                    {{ tu_khoa[1] }}
+                                </td>
+
+                                <td style="text-align: center;">
+                                    {% if tu_khoa[2] %}
+                                        <span class="keyword-status active">
+                                            Đang kích hoạt
+                                        </span>
+                                    {% else %}
+                                        <span class="keyword-status inactive">
+                                            Đã vô hiệu hóa
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                                <td class="keyword-creator" style="text-align: center;">
+                                    {{ tu_khoa[3] if tu_khoa[3] else "—" }}
+                                </td>
+
+                                <td>
+                                    <div class="keyword-actions">
+
+                                        <!-- SỬA -->
+                                        <button
+                                            type="button"
+                                            class="keyword-btn keyword-btn-edit"
+                                            data-tu-khoa="{{ tu_khoa[1] }}"
+                                            onclick="moFormSua(this.dataset.tuKhoa)"
+                                        >
+                                            Sửa
+                                        </button>
+
+                                        <!-- KÍCH HOẠT / VÔ HIỆU HÓA -->
+                                        <form
+                                            method="POST"
+                                            action="{{ url_for('main.doi_trang_thai_tu_khoa') }}"
+                                        >
+                                            <input
+                                                type="hidden"
+                                                name="tu_khoa"
+                                                value="{{ tu_khoa[1] }}"
+                                            >
+
+                                            <button
+                                                type="submit"
+                                                class="keyword-btn keyword-btn-toggle"
+                                            >
+                                                {% if tu_khoa[2] %}
+                                                    Vô hiệu hóa
+                                                {% else %}
+                                                    Kích hoạt
+                                                {% endif %}
+                                            </button>
+                                        </form>
+
+                                        <!-- XÓA -->
+                                        <form
+                                            method="POST"
+                                            action="{{ url_for('main.xoa_tu_khoa') }}"
+                                            onsubmit="return confirm('Bạn có chắc chắn muốn xóa từ khóa này không?');"
+                                        >
+                                            <input
+                                                type="hidden"
+                                                name="tu_khoa"
+                                                value="{{ tu_khoa[1] }}"
+                                            >
+
+                                            <button
+                                                type="submit"
+                                                class="keyword-btn keyword-btn-delete"
+                                            >
+                                                Xóa
+                                            </button>
+                                        </form>
+
+                                    </div>
+                                </td>
+
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        {% else %}
+
+            <div class="keyword-empty">
+                Chưa có từ khóa nào trong hệ thống.
+            </div>
+
+        {% endif %}
+
+    </section>
+
+    <!-- FORM CHỈNH SỬA -->
+    <section id="formSua" class="keyword-edit-card">
+
+        <h2>Chỉnh sửa từ khóa</h2>
+        <p>Cập nhật nội dung từ khóa trong danh sách kiểm soát.</p>
+
+        <form method="POST" action="{{ url_for('main.sua_tu_khoa') }}">
+
+            <input
+                type="hidden"
+                name="tu_khoa_cu"
+                id="tuKhoaCu"
+            >
+
+            <label for="tuKhoaMoi" class="keyword-edit-label">
+                Từ khóa mới
+            </label>
+
+            <input
+                type="text"
+                name="tu_khoa_moi"
+                id="tuKhoaMoi"
+                class="keyword-edit-input"
+                required
+                maxlength="255"
+            >
+
+            <div class="keyword-edit-actions">
+
+                <button type="submit" class="keyword-btn keyword-btn-save">
+                    Lưu thay đổi
+                </button>
+
+                <button
+                    type="button"
+                    class="keyword-btn keyword-btn-cancel"
+                    onclick="dongFormSua()"
+                >
+                    Hủy
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+
+<script>
+function moFormSua(tuKhoa) {
+    const formSua = document.getElementById("formSua");
+    const tuKhoaCu = document.getElementById("tuKhoaCu");
+    const tuKhoaMoi = document.getElementById("tuKhoaMoi");
+
+    tuKhoaCu.value = tuKhoa;
+    tuKhoaMoi.value = tuKhoa;
+
+    formSua.style.display = "block";
+
+    formSua.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+    tuKhoaMoi.focus({ preventScroll: true });
+}
+
+function dongFormSua() {
+    document.getElementById("formSua").style.display = "none";
+}
+</script>
+
+{% endblock %}

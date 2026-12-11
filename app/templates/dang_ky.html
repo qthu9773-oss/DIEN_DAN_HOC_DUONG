@@ -1,0 +1,83 @@
+
+{% extends "base.html" %}
+
+{% block title %}Đăng ký tài khoản | EduForum{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+    <div class="auth-container">
+
+        <div class="auth-heading">
+            <div class="auth-icon">📝</div>
+            <h1>Tạo tài khoản</h1>
+            <p>Tham gia cộng đồng học đường EduForum</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="auth-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form class="auth-form" method="POST">
+
+            <div class="form-group">
+                <label for="ma_dinh_danh">Mã định danh</label>
+
+                <input
+                    type="text"
+                    id="ma_dinh_danh"
+                    name="ma_dinh_danh"
+                    placeholder="Nhập mã định danh được cấp"
+                    autocomplete="off"
+                    required
+                >
+
+                <span class="form-hint">
+                    Sử dụng mã định danh do nhà trường hoặc quản trị viên cấp.
+                </span>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Địa chỉ Gmail</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="example@gmail.com"
+                    autocomplete="email"
+                    pattern="[a-zA-Z0-9._%+-]+@gmail\.com"
+                    title="Vui lòng sử dụng địa chỉ Gmail."
+                    required
+                >
+
+                <span class="form-hint">
+                    Hệ thống sẽ gửi mã OTP đến Gmail để xác thực.
+                </span>
+            </div>
+
+            <button type="submit" class="auth-submit">
+                Tiếp tục xác thực Gmail →
+            </button>
+
+        </form>
+
+        <div class="auth-footer">
+            Đã có tài khoản?
+            <a href="{{ url_for('main.dang_nhap') }}">Đăng nhập</a>
+        </div>
+
+        <a href="{{ url_for('main.trang_chu') }}" class="auth-back">
+            ← Quay lại trang chủ
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}
