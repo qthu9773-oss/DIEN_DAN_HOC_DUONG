@@ -144,13 +144,13 @@ Thoát PostgreSQL:
 Chạy lệnh:
 
 ```powershell
-psql -U postgres -h localhost -p 5432 -d dien_dan_hoc_duong -v ON_ERROR_STOP=1 -f database_schema.sql
+psql -U postgres -h localhost -p 5432 -d dien_dan_hoc_duong -W -v ON_ERROR_STOP=1 -f database_schema.sql
 ```
 
 Sau đó tạo tài khoản quản trị ban đầu:
 
 ```powershell
-psql -U postgres -h localhost -p 5432 -d dien_dan_hoc_duong -v ON_ERROR_STOP=1 -f database_qtv.sql
+psql -U postgres -h localhost -p 5432 -d dien_dan_hoc_duong -W -v ON_ERROR_STOP=1 -f database_qtv.sql
 ```
 
 Hai file SQL cần được thực hiện theo đúng thứ tự trên.
