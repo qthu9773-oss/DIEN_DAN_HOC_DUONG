@@ -256,22 +256,5 @@ Mở trình duyệt và truy cập:
 
 http://127.0.0.1:5000
 
-## 11. Cập nhật mã nguồn
-
-Khi có phiên bản mới trên GitHub, có thể cập nhật bằng:
-
-```powershell
-git pull origin main
-```
-
-## 12. Lưu ý
-
-- Mỗi người sử dụng cần tự tạo cơ sở dữ liệu PostgreSQL riêng.
-- Mỗi người cần tự cấu hình file `.env`.
-- Gmail gửi OTP phải được cấu hình đúng và có quyền gửi email qua SMTP.
-- Không sử dụng chung mật khẩu PostgreSQL, Gmail hoặc SECRET_KEY với người phát triển.
-- `database_schema.sql` chứa cấu trúc bảng; `database_qtv.sql` tạo tài khoản quản trị ban đầu.
-- Dự án hiện sử dụng cấu hình Flask phục vụ môi trường phát triển. Không triển khai trực tiếp chế độ debug ra môi trường Internet công khai.
-
 ---
 EduForum – Diễn đàn học đường
