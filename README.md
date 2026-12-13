@@ -137,6 +137,78 @@ Thoát PostgreSQL:
 \q
 ```
 
+## Khắc phục lỗi xác thực mật khẩu PostgreSQL
+
+Áp dụng khi đăng nhập PostgreSQL gặp lỗi `password authentication failed for user "postgres"` dù đã nhập mật khẩu.
+
+**Bước 1. Tạm thời chuyển phương thức xác thực sang `trust`**
+
+Mở PowerShell bằng quyền Administrator, sau đó mở file cấu hình:
+
+```powershell
+notepad "C:\Program Files\PostgreSQL\19\data\pg_hba.conf"
+```
+
+Tìm và thay đổi hai dòng IPv4, IPv6:
+
+```conf
+host    all    postgres    127.0.0.1/32    trust
+host    all    postgres    ::1/128         trust
+```
+
+Lưu file bằng `Ctrl + S`.
+
+**Bước 2. Khởi động lại PostgreSQL**
+
+```powershell
+Restart-Service postgresql-x64-19
+```
+
+**Bước 3. Đăng nhập và đặt lại mật khẩu**
+
+```powershell
+& "C:\Program Files\PostgreSQL\19\bin\psql.exe" -U postgres -h 127.0.0.1 -p 5432 -d postgres
+```
+
+Khi xuất hiện dấu nhắc `postgres=#`, thực hiện:
+
+```sql
+\password postgres
+```
+
+Nhập mật khẩu mới hai lần theo yêu cầu.
+
+**Bước 4. Khôi phục xác thực bảo mật**
+
+Thoát PostgreSQL:
+
+```sql
+\q
+```
+
+Mở lại file `pg_hba.conf` và khôi phục hai dòng:
+
+```conf
+host    all    all    127.0.0.1/32    scram-sha-256
+host    all    all    ::1/128         scram-sha-256
+```
+
+Lưu file và khởi động lại dịch vụ:
+
+```powershell
+Restart-Service postgresql-x64-19
+```
+
+**Bước 5. Kiểm tra kết nối**
+
+```powershell
+& "C:\Program Files\PostgreSQL\19\bin\psql.exe" -U postgres -h 127.0.0.1 -p 5432 -d postgres
+```
+
+Nhập mật khẩu mới. Nếu đăng nhập thành công và xuất hiện `postgres=#` thì quá trình khắc phục đã hoàn tất.
+
+**Lưu ý:** Chỉ sử dụng `trust` tạm thời trong quá trình đặt lại mật khẩu. Phải khôi phục `scram-sha-256` ngay sau đó để đảm bảo an toàn cho PostgreSQL.
+
 ## 8. Khởi tạo cấu trúc cơ sở dữ liệu
 
 Đảm bảo đang ở thư mục gốc dự án `DIEN_DAN_HOC_DUONG`.
