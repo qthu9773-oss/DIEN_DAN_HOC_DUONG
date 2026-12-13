@@ -81,19 +81,19 @@ Lưu ý:
 - SECRET_KEY cần được thay bằng một chuỗi ngẫu nhiên riêng.
 
 **Hướng dẫn điền từng thông tin**
-DB_HOST:	localhost
-DB_PORT:	5432 
-DB_NAME: dien_dan_hoc_duong
-DB_USER: postgres
-DB_PASSWORD:	Mật khẩu PostgreSQL của bạn
-MAIL_SERVER: smtp.gmail.com
-MAIL_PORT: 465
-MAIL_USE_TLS: False
-MAIL_USE_SSL: True
-MAIL_USERNAME:	Gmail của người nhận
-MAIL_PASSWORD:	Mật khẩu ứng dụng Gmail
-MAIL_DEFAULT_SENDER:	Gmail của người nhận
-SECRET_KEY:	Tự tạo một chuỗi bí mật riêng
+- DB_HOST:	localhost
+- DB_PORT:	5432 
+- DB_NAME: dien_dan_hoc_duong
+- DB_USER: postgres
+- DB_PASSWORD:	Mật khẩu PostgreSQL của bạn
+- MAIL_SERVER: smtp.gmail.com
+- MAIL_PORT: 465
+- MAIL_USE_TLS: False
+- MAIL_USE_SSL: True
+- MAIL_USERNAME:	Gmail của người nhận
+- MAIL_PASSWORD:	Mật khẩu ứng dụng Gmail
+- MAIL_DEFAULT_SENDER:	Gmail của người nhận
+- SECRET_KEY:	Tự tạo một chuỗi bí mật riêng
 
 **Cách tạo mật khẩu ứng dụng Gmail**
 Người nhận cần:
