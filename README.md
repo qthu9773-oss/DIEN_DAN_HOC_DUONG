@@ -1,4 +1,4 @@
- **EduForum – Diễn đàn học đường**
+# EduForum – Diễn đàn học đường
 
 EduForum là hệ thống diễn đàn trực tuyến dành cho học sinh THPT và giáo viên. Hệ thống hỗ trợ đăng bài, bình luận, trao đổi tin nhắn, quản lý chuyên mục, từ khóa và tài khoản.
 
