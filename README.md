@@ -1,3 +1,4 @@
+**LINK BÁO CÁO:** https://docs.google.com/document/d/1OJlKEdI7jgVvo1lFECFm_14cKA99DRqF/edit?usp=sharing&ouid=115822335303726216382&rtpof=true&sd=true
 # EduForum – Diễn đàn học đường
 
 EduForum là hệ thống diễn đàn trực tuyến dành cho học sinh THPT và giáo viên. Hệ thống hỗ trợ đăng bài, bình luận, trao đổi tin nhắn, quản lý chuyên mục, từ khóa và tài khoản.
